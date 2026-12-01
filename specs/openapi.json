@@ -1335,6 +1335,11 @@
                       "description": "The maximum storage size in bytes for autoscaling."
                     }
                   }
+                },
+                "encryption_key_id": {
+                  "type": "string",
+                  "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. It encrypts backups and EBS volumes (on Metal, backups only) and can't be changed after creation.",
+                  "x-experimental": true
                 }
               },
               "required": [
@@ -2250,6 +2255,11 @@
                     "neki"
                   ],
                   "description": "The kind of branch to create. Required when create_database_if_missing is set."
+                },
+                "encryption_key_id": {
+                  "type": "string",
+                  "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key in the AWS account the database runs in. Used when create_database_if_missing creates the database; for an existing database, it must match the database's key.",
+                  "x-experimental": true
                 }
               },
               "required": [
@@ -14942,6 +14952,72 @@
         "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `connect_production_branch`, `connect_production_read_only_branch`, `connect_branch`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |\n| Database | `manage_passwords`, `manage_production_branch_passwords`, `manage_read_only_passwords`, `manage_production_read_only_passwords` |\n| Branch | `manage_passwords`, `manage_read_only_passwords` |"
       }
     },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/postgres-versions": {
+      "get": {
+        "tags": [
+          "BranchPostgresVersions"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "list_branch_postgres_versions",
+        "summary": "List available Postgres versions for a branch",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "database",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Database name slug from `list_databases`. Example: `app-db`."
+          },
+          {
+            "name": "branch",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Branch name from `list_branches`. Example: `main`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the available Postgres versions",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/NekiPostgresVersion"
+              }
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_branch`, `delete_branch`, `create_branch`, `connect_production_branch`, `connect_branch`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_branches` |\n| Database | `read_branches` |\n| Branch | `read_branch` |"
+      }
+    },
     "/organizations/{organization}/databases/{database}/branches/{branch}/promote": {
       "post": {
         "tags": [
@@ -19116,7 +19192,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "description": "List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain at least one valid IPv4 address or range."
+                  "description": "List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges."
                 },
                 "description": {
                   "type": "string",
@@ -19271,7 +19347,7 @@
                   "items": {
                     "type": "string"
                   },
-                  "description": "List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Only provided fields will be updated."
+                  "description": "List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated."
                 },
                 "description": {
                   "type": "string",
@@ -23751,6 +23827,68 @@
         "description": "Create an OAuth token from an authorization grant code, or refresh an OAuth token from a refresh token\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_oauth_tokens`\n\n"
       }
     },
+    "/organizations/{organization}/postgres-versions": {
+      "get": {
+        "tags": [
+          "OrganizationPostgresVersions"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "list_organization_postgres_versions",
+        "summary": "List available Postgres versions for an organization",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "engine",
+            "type": "string",
+            "enum": [
+              "neki"
+            ],
+            "in": "query",
+            "required": true,
+            "description": "The database engine to list Postgres versions for."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the available Postgres versions",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/NekiPostgresVersion"
+              }
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_organization`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_organization` |"
+      }
+    },
     "/organizations/{organization}/regions": {
       "get": {
         "tags": [
@@ -23905,7 +24043,7 @@
                 },
                 "ttl": {
                   "type": "integer",
-                  "description": "Time to live (in seconds) for the service token. The token will be invalid when TTL has passed"
+                  "description": "Time to live (in seconds) for the service token. The token will expire when the TTL has passed."
                 },
                 "cidrs": {
                   "type": "array",
@@ -23914,7 +24052,10 @@
                   },
                   "description": "List of IP addresses or CIDR ranges that can use this service token. An empty list means unrestricted."
                 }
-              }
+              },
+              "required": [
+                "ttl"
+              ]
             }
           }
         ],
@@ -24039,8 +24180,7 @@
                 },
                 "ttl": {
                   "type": "integer",
-                  "description": "Seconds from now until the service token expires. Omit to leave the expiration unchanged. Null clears the expiration. Must be greater than 0 and at most one year.",
-                  "x-nullable": true
+                  "description": "Seconds from now until the service token expires. Omit to leave the expiration unchanged. Must be greater than 0."
                 },
                 "cidrs": {
                   "type": "array",
@@ -24171,9 +24311,12 @@
                 },
                 "ttl": {
                   "type": "integer",
-                  "description": "Time to live (in seconds) for the new service token. The token will be invalid when TTL has passed"
+                  "description": "Time to live (in seconds) for the service token. The token will expire when the TTL has passed."
                 }
-              }
+              },
+              "required": [
+                "ttl"
+              ]
             }
           }
         ],
@@ -25359,14 +25502,8 @@
           }
         ],
         "responses": {
-          "200": {
-            "description": "Returns the available Postgres versions",
-            "schema": {
-              "type": "array",
-              "items": {
-                "$ref": "#/definitions/NekiPostgresVersion"
-              }
-            },
+          "302": {
+            "description": "Redirects to the default organization's Postgres versions",
             "headers": {}
           },
           "401": {
@@ -25376,7 +25513,8 @@
             "description": "Forbidden"
           },
           "404": {
-            "description": "Not Found"
+            "description": "Default organization not found",
+            "headers": {}
           },
           "422": {
             "description": "Unprocessable Entity"
@@ -25388,7 +25526,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "List the published Postgres versions available to the requested engine.\n"
+        "description": "Redirect to the available Postgres versions for the default organization.\n"
       }
     },
     "/regions": {
@@ -27772,6 +27910,20 @@
                     "type": "boolean",
                     "description": "Whether the region supports Neki databases"
                   },
+                  "tenancy": {
+                    "type": "string",
+                    "enum": [
+                      "shared",
+                      "single",
+                      "managed"
+                    ],
+                    "description": "Whether the region is shared, or private to the organization (single or managed)"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "description": "Whether new databases can be created in the region",
+                    "x-nullable": true
+                  },
                   "availability_zones": {
                     "type": "array",
                     "items": {
@@ -27811,13 +27963,20 @@
                   "current_default",
                   "mysql_supported",
                   "postgresql_supported",
-                  "neki_supported"
+                  "neki_supported",
+                  "tenancy"
                 ]
               },
               "parent_branch": {
                 "type": "string",
                 "description": "The name of the parent branch from which the branch was created",
                 "x-nullable": true
+              },
+              "encryption_key_id": {
+                "type": "string",
+                "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+                "x-nullable": true,
+                "x-experimental": true
               },
               "vtgate_options": {
                 "type": "object",
@@ -28149,6 +28308,20 @@
               "type": "boolean",
               "description": "Whether the region supports Neki databases"
             },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "single",
+                "managed"
+              ],
+              "description": "Whether the region is shared, or private to the organization (single or managed)"
+            },
+            "available": {
+              "type": "boolean",
+              "description": "Whether new databases can be created in the region",
+              "x-nullable": true
+            },
             "availability_zones": {
               "type": "array",
               "items": {
@@ -28188,13 +28361,20 @@
             "current_default",
             "mysql_supported",
             "postgresql_supported",
-            "neki_supported"
+            "neki_supported",
+            "tenancy"
           ]
         },
         "parent_branch": {
           "type": "string",
           "description": "The name of the parent branch from which the branch was created",
           "x-nullable": true
+        },
+        "encryption_key_id": {
+          "type": "string",
+          "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+          "x-nullable": true,
+          "x-experimental": true
         },
         "vtgate_options": {
           "type": "object",
@@ -31166,6 +31346,20 @@
                     "type": "boolean",
                     "description": "Whether the region supports Neki databases"
                   },
+                  "tenancy": {
+                    "type": "string",
+                    "enum": [
+                      "shared",
+                      "single",
+                      "managed"
+                    ],
+                    "description": "Whether the region is shared, or private to the organization (single or managed)"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "description": "Whether new databases can be created in the region",
+                    "x-nullable": true
+                  },
                   "availability_zones": {
                     "type": "array",
                     "items": {
@@ -31205,7 +31399,8 @@
                   "current_default",
                   "mysql_supported",
                   "postgresql_supported",
-                  "neki_supported"
+                  "neki_supported",
+                  "tenancy"
                 ]
               },
               "username": {
@@ -31459,6 +31654,20 @@
               "type": "boolean",
               "description": "Whether the region supports Neki databases"
             },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "single",
+                "managed"
+              ],
+              "description": "Whether the region is shared, or private to the organization (single or managed)"
+            },
+            "available": {
+              "type": "boolean",
+              "description": "Whether new databases can be created in the region",
+              "x-nullable": true
+            },
             "availability_zones": {
               "type": "array",
               "items": {
@@ -31498,7 +31707,8 @@
             "current_default",
             "mysql_supported",
             "postgresql_supported",
-            "neki_supported"
+            "neki_supported",
+            "tenancy"
           ]
         },
         "username": {
@@ -31737,6 +31947,20 @@
               "type": "boolean",
               "description": "Whether the region supports Neki databases"
             },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "single",
+                "managed"
+              ],
+              "description": "Whether the region is shared, or private to the organization (single or managed)"
+            },
+            "available": {
+              "type": "boolean",
+              "description": "Whether new databases can be created in the region",
+              "x-nullable": true
+            },
             "availability_zones": {
               "type": "array",
               "items": {
@@ -31776,7 +32000,8 @@
             "current_default",
             "mysql_supported",
             "postgresql_supported",
-            "neki_supported"
+            "neki_supported",
+            "tenancy"
           ]
         },
         "username": {
@@ -31923,7 +32148,7 @@
                   "type": "string"
                 },
                 "type": "array",
-                "description": "List of CIDR ranges"
+                "description": "List of IPv4 CIDR ranges (maximum 1500 entries)"
               },
               "description": {
                 "type": "string",
@@ -32013,7 +32238,7 @@
             "type": "string"
           },
           "type": "array",
-          "description": "List of CIDR ranges"
+          "description": "List of IPv4 CIDR ranges (maximum 1500 entries)"
         },
         "description": {
           "type": "string",
@@ -32174,6 +32399,20 @@
               "type": "boolean",
               "description": "Whether the region supports Neki databases"
             },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "single",
+                "managed"
+              ],
+              "description": "Whether the region is shared, or private to the organization (single or managed)"
+            },
+            "available": {
+              "type": "boolean",
+              "description": "Whether new databases can be created in the region",
+              "x-nullable": true
+            },
             "availability_zones": {
               "type": "array",
               "items": {
@@ -32213,7 +32452,8 @@
             "current_default",
             "mysql_supported",
             "postgresql_supported",
-            "neki_supported"
+            "neki_supported",
+            "tenancy"
           ]
         },
         "html_url": {
@@ -32349,6 +32589,12 @@
             "neki"
           ],
           "description": "The kind of database"
+        },
+        "encryption_key_id": {
+          "type": "string",
+          "description": "Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+          "x-nullable": true,
+          "x-experimental": true
         }
       },
       "required": [
@@ -32544,6 +32790,20 @@
                     "type": "boolean",
                     "description": "Whether the region supports Neki databases"
                   },
+                  "tenancy": {
+                    "type": "string",
+                    "enum": [
+                      "shared",
+                      "single",
+                      "managed"
+                    ],
+                    "description": "Whether the region is shared, or private to the organization (single or managed)"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "description": "Whether new databases can be created in the region",
+                    "x-nullable": true
+                  },
                   "availability_zones": {
                     "type": "array",
                     "items": {
@@ -32583,7 +32843,8 @@
                   "current_default",
                   "mysql_supported",
                   "postgresql_supported",
-                  "neki_supported"
+                  "neki_supported",
+                  "tenancy"
                 ]
               },
               "html_url": {
@@ -32719,6 +32980,12 @@
                   "neki"
                 ],
                 "description": "The kind of database"
+              },
+              "encryption_key_id": {
+                "type": "string",
+                "description": "Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+                "x-nullable": true,
+                "x-experimental": true
               }
             },
             "required": [
@@ -32865,6 +33132,20 @@
                 "type": "boolean",
                 "description": "Whether the region supports Neki databases"
               },
+              "tenancy": {
+                "type": "string",
+                "enum": [
+                  "shared",
+                  "single",
+                  "managed"
+                ],
+                "description": "Whether the region is shared, or private to the organization (single or managed)"
+              },
+              "available": {
+                "type": "boolean",
+                "description": "Whether new databases can be created in the region",
+                "x-nullable": true
+              },
               "availability_zones": {
                 "type": "array",
                 "items": {
@@ -32904,7 +33185,8 @@
               "current_default",
               "mysql_supported",
               "postgresql_supported",
-              "neki_supported"
+              "neki_supported",
+              "tenancy"
             ]
           }
         }
@@ -33057,6 +33339,20 @@
                     "type": "boolean",
                     "description": "Whether the region supports Neki databases"
                   },
+                  "tenancy": {
+                    "type": "string",
+                    "enum": [
+                      "shared",
+                      "single",
+                      "managed"
+                    ],
+                    "description": "Whether the region is shared, or private to the organization (single or managed)"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "description": "Whether new databases can be created in the region",
+                    "x-nullable": true
+                  },
                   "availability_zones": {
                     "type": "array",
                     "items": {
@@ -33096,7 +33392,8 @@
                   "current_default",
                   "mysql_supported",
                   "postgresql_supported",
-                  "neki_supported"
+                  "neki_supported",
+                  "tenancy"
                 ]
               }
             },
@@ -36566,6 +36863,43 @@
         "state",
         "created_at",
         "updated_at"
+      ]
+    },
+    "NekiPostgresVersion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The ID of the version"
+        },
+        "major_version": {
+          "type": "string",
+          "description": "The PostgreSQL major version"
+        },
+        "minor_version": {
+          "type": "string",
+          "description": "The PostgreSQL minor version"
+        },
+        "version": {
+          "type": "string",
+          "description": "The full PostgreSQL version"
+        },
+        "default": {
+          "type": "boolean",
+          "description": "Whether this is the default minor version for its PostgreSQL major version"
+        },
+        "preview": {
+          "type": "boolean",
+          "description": "Whether this version is newer than the default PostgreSQL version"
+        }
+      },
+      "required": [
+        "id",
+        "major_version",
+        "minor_version",
+        "version",
+        "default",
+        "preview"
       ]
     },
     "NekiRouter": {
@@ -41477,43 +41811,6 @@
         "actor"
       ]
     },
-    "NekiPostgresVersion": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "The ID of the version"
-        },
-        "major_version": {
-          "type": "string",
-          "description": "The PostgreSQL major version"
-        },
-        "minor_version": {
-          "type": "string",
-          "description": "The PostgreSQL minor version"
-        },
-        "version": {
-          "type": "string",
-          "description": "The full PostgreSQL version"
-        },
-        "default": {
-          "type": "boolean",
-          "description": "Whether this is the default minor version for its PostgreSQL major version"
-        },
-        "preview": {
-          "type": "boolean",
-          "description": "Whether this version is newer than the stable Neki update channel's default PostgreSQL version"
-        }
-      },
-      "required": [
-        "id",
-        "major_version",
-        "minor_version",
-        "version",
-        "default",
-        "preview"
-      ]
-    },
     "PaginatedQuerySummary": {
       "type": "object",
       "properties": {
@@ -43865,6 +44162,20 @@
               "type": "boolean",
               "description": "Whether the region supports Neki databases"
             },
+            "tenancy": {
+              "type": "string",
+              "enum": [
+                "shared",
+                "single",
+                "managed"
+              ],
+              "description": "Whether the region is shared, or private to the organization (single or managed)"
+            },
+            "available": {
+              "type": "boolean",
+              "description": "Whether new databases can be created in the region",
+              "x-nullable": true
+            },
             "availability_zones": {
               "type": "array",
               "items": {
@@ -43904,7 +44215,8 @@
             "current_default",
             "mysql_supported",
             "postgresql_supported",
-            "neki_supported"
+            "neki_supported",
+            "tenancy"
           ]
         },
         "parameters": {
@@ -50054,6 +50366,20 @@
                           "type": "boolean",
                           "description": "Whether the region supports Neki databases"
                         },
+                        "tenancy": {
+                          "type": "string",
+                          "enum": [
+                            "shared",
+                            "single",
+                            "managed"
+                          ],
+                          "description": "Whether the region is shared, or private to the organization (single or managed)"
+                        },
+                        "available": {
+                          "type": "boolean",
+                          "description": "Whether new databases can be created in the region",
+                          "x-nullable": true
+                        },
                         "availability_zones": {
                           "type": "array",
                           "items": {
@@ -50093,7 +50419,8 @@
                         "current_default",
                         "mysql_supported",
                         "postgresql_supported",
-                        "neki_supported"
+                        "neki_supported",
+                        "tenancy"
                       ]
                     },
                     "username": {
@@ -50499,6 +50826,20 @@
                     "type": "boolean",
                     "description": "Whether the region supports Neki databases"
                   },
+                  "tenancy": {
+                    "type": "string",
+                    "enum": [
+                      "shared",
+                      "single",
+                      "managed"
+                    ],
+                    "description": "Whether the region is shared, or private to the organization (single or managed)"
+                  },
+                  "available": {
+                    "type": "boolean",
+                    "description": "Whether new databases can be created in the region",
+                    "x-nullable": true
+                  },
                   "availability_zones": {
                     "type": "array",
                     "items": {
@@ -50538,7 +50879,8 @@
                   "current_default",
                   "mysql_supported",
                   "postgresql_supported",
-                  "neki_supported"
+                  "neki_supported",
+                  "tenancy"
                 ]
               },
               "username": {
@@ -51414,6 +51756,10 @@
     {
       "name": "OIDC trusts",
       "description": "            Resources for managing OIDC trusts, which allow tokens from trusted OIDC providers to be exchanged for service tokens.\n"
+    },
+    {
+      "name": "Organization region settings",
+      "description": "            Resources for enabling or disabling the regions an organization can create new databases in. Disabling a region does not affect existing databases.\n"
     },
     {
       "name": "Organization SSO domains",
