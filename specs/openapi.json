@@ -256,6 +256,324 @@
         "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_audit_logs`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_audit_logs` |"
       }
     },
+    "/organizations/{organization}/auth-attempt-exports": {
+      "post": {
+        "tags": [
+          "AuthAttemptExports"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "create_auth_attempt_export",
+        "summary": "Create an auth attempt export",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "start_at": {
+                  "type": "string",
+                  "description": "The inclusive start of the export window as a timestamp"
+                },
+                "end_at": {
+                  "type": "string",
+                  "description": "The exclusive end of the export window as a timestamp"
+                },
+                "format": {
+                  "type": "string",
+                  "description": "The data format inside the ZIP archive"
+                },
+                "filters": {
+                  "type": "object",
+                  "properties": {
+                    "source_ips": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Source IP addresses or CIDR ranges"
+                    },
+                    "branches": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Branch public IDs or database/branch names"
+                    },
+                    "outcomes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Authentication outcomes"
+                    },
+                    "usernames": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Authentication usernames"
+                    },
+                    "startup_databases": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Startup database names"
+                    },
+                    "failure_reasons": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Public authentication failure reasons"
+                    },
+                    "backend_routes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "description": "Authentication backend routes"
+                    }
+                  }
+                }
+              },
+              "required": [
+                "start_at",
+                "end_at"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Returns the pending auth attempt export and Retry-After: 5 seconds",
+            "schema": {
+              "$ref": "#/definitions/AuthAttemptExport"
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to export auth attempts",
+            "headers": {}
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "The request shape or export window is invalid",
+            "headers": {}
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "Creates a pending asynchronous export. Poll pending or running exports with Retry-After: 5 seconds.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_auth_attempts`\n\n"
+      }
+    },
+    "/organizations/{organization}/auth-attempt-exports/{id}": {
+      "get": {
+        "tags": [
+          "AuthAttemptExports"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "get_auth_attempt_export_status",
+        "summary": "Get an auth attempt export status",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the auth attempt export"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the auth attempt export status",
+            "schema": {
+              "$ref": "#/definitions/AuthAttemptExport"
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to export auth attempts",
+            "headers": {}
+          },
+          "404": {
+            "description": "The auth attempt export was not found in the organization",
+            "headers": {}
+          },
+          "410": {
+            "description": "The ready auth attempt export expired and must be re-created",
+            "headers": {}
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "Returns export status. Pending and running exports include Retry-After: 5 seconds.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_auth_attempts`\n\n"
+      }
+    },
+    "/organizations/{organization}/auth-attempt-exports/{id}/download": {
+      "get": {
+        "tags": [
+          "AuthAttemptExports"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "download_auth_attempt_export",
+        "summary": "Download an auth attempt export",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "id",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "The ID of the auth attempt export"
+          }
+        ],
+        "responses": {
+          "302": {
+            "description": "Redirects to the auth attempt export attachment URL",
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to export auth attempts",
+            "headers": {}
+          },
+          "404": {
+            "description": "The auth attempt export is not ready or was not found in the organization",
+            "headers": {}
+          },
+          "410": {
+            "description": "The ready auth attempt export expired and must be re-created",
+            "headers": {}
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "Redirects to a service URL.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_auth_attempts`\n\n"
+      }
+    },
+    "/organizations/{organization}/auth-attempts": {
+      "get": {
+        "tags": [
+          "AuthAttempts"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "list_auth_attempts",
+        "summary": "Stream auth attempts",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "cursor",
+            "type": "string",
+            "in": "query",
+            "description": "Resume from the next_cursor of a previous response. Cannot be combined with start_at."
+          },
+          {
+            "name": "start_at",
+            "type": "string",
+            "in": "query",
+            "description": "Start with auth attempts recorded at or after this ISO 8601 timestamp when no cursor is given. Defaults to the start of the retention window."
+          },
+          {
+            "name": "limit",
+            "type": "integer",
+            "in": "query",
+            "description": "Maximum number of rows to return, from 1 to 50000. Defaults to 10000."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Streams auth attempt rows followed by a pagination line",
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "The authenticated actor does not have permission to read auth attempts",
+            "headers": {}
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "The cursor, start_at, or limit is invalid",
+            "headers": {}
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "Streams auth attempts in the order they were recorded as newline-delimited JSON (application/x-ndjson). Each row includes a stable id for de-duplication. The final line is {\"next_cursor\", \"has_more\"}; pass next_cursor as cursor to continue, and wait before polling again when has_more is false. A response that ends without that line was interrupted; discard it and retry with the same cursor. Rows become visible about a minute after they are recorded. Each caller can make 5 requests per minute per organization.\n### Authorization\nA service token   must have at least one of the following access   in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_auth_attempts`\n\n",
+        "x-experimental": true
+      }
+    },
     "/organizations/{organization}/billing/payment-method": {
       "get": {
         "tags": [
@@ -1507,6 +1825,10 @@
                 "production_branch_web_console": {
                   "type": "boolean",
                   "description": "Whether or not the web console can be used on the production branch of the database"
+                },
+                "multiple_admins_required_for_deletion": {
+                  "type": "boolean",
+                  "description": "Whether deleting the database needs approval from two admins"
                 },
                 "default_branch": {
                   "type": "string",
@@ -7774,6 +8096,76 @@
         "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_databases` |\n| Database | `write_database` |"
       }
     },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/dedicated-read-replicas/{dedicated_read_replica}/detachment": {
+      "post": {
+        "tags": [
+          "Dedicated read replicas"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "detach_dedicated_read_replica",
+        "summary": "Detach a dedicated read replica",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          },
+          {
+            "name": "database",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Database name slug from `list_databases`. Example: `app-db`."
+          },
+          {
+            "name": "branch",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Branch name from `list_branches`. Example: `main`."
+          },
+          {
+            "name": "dedicated_read_replica",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "The name of the dedicated read replica"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Returns the detached database branch",
+            "schema": {
+              "$ref": "#/definitions/DatabaseBranch"
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `create_branch`, `write_database`, `restore_production_branch_backup`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_branches`, `write_databases`, `restore_production_branch_backups` |\n| Database | `write_branches`, `write_database`, `restore_production_branch_backups` |"
+      }
+    },
     "/organizations/{organization}/databases/{database}/branches/{branch}/default-configuration-profile": {
       "get": {
         "tags": [
@@ -8264,7 +8656,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs": {
@@ -8359,7 +8751,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       },
       "post": {
         "tags": [
@@ -8522,7 +8914,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/runs/{number}/cancel": {
@@ -8662,7 +9054,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       },
       "put": {
         "tags": [
@@ -8832,7 +9224,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/agent/schedules/{run_type}": {
@@ -9051,7 +9443,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/anomalies/{id}": {
@@ -9121,7 +9513,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/errors": {
@@ -9265,7 +9657,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/errors/{fingerprint}": {
@@ -9376,7 +9768,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/queries/{id}": {
@@ -9446,7 +9838,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/tags": {
@@ -9594,7 +9986,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/tags/summaries": {
@@ -9810,7 +10202,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/tags/{tag}": {
@@ -9947,7 +10339,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/{fingerprint}": {
@@ -10065,7 +10457,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/{fingerprint}/summary": {
@@ -10174,7 +10566,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_databases`, `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights/{fingerprint}/traffic/budgets": {
@@ -14991,7 +15383,7 @@
             "schema": {
               "type": "array",
               "items": {
-                "$ref": "#/definitions/NekiPostgresVersion"
+                "$ref": "#/definitions/PostgresVersion"
               }
             },
             "headers": {}
@@ -19181,18 +19573,18 @@
               "properties": {
                 "schema": {
                   "type": "string",
-                  "description": "The PostgreSQL schema to restrict access to. Leave empty or omit to allow access to all schemas."
+                  "description": "The PostgreSQL database name to match, as sent in the connection. This is a database, not a schema within it. Leave empty or omit to match all databases."
                 },
                 "role": {
                   "type": "string",
-                  "description": "The PostgreSQL role to restrict access to. Leave empty or omit to allow access for all roles."
+                  "description": "The PostgreSQL role this rule allows from these IP ranges. Leave empty or omit to match all roles. Rules are an allowlist: when any rules exist, connections must match at least one rule, so other roles are blocked unless another rule allows them."
                 },
                 "cidrs": {
                   "type": "array",
                   "items": {
                     "type": "string"
                   },
-                  "description": "List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges."
+                  "description": "List of IPv4 CIDR ranges allowed by this rule (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges."
                 },
                 "description": {
                   "type": "string",
@@ -19232,7 +19624,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_databases` |\n| Database | `write_database` |"
+        "description": "Creates an IP allowlist rule that applies to all branches of the database, including branches created later. With no rules, all connections are allowed. With one or more rules, a connection must match at least one rule (IP in `cidrs`, matching `role` if set, and matching `schema` database name if set) or it is blocked.\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_databases` |\n| Database | `write_database` |"
       }
     },
     "/organizations/{organization}/databases/{database}/cidrs/{id}": {
@@ -19336,18 +19728,18 @@
               "properties": {
                 "schema": {
                   "type": "string",
-                  "description": "The PostgreSQL schema to restrict access to. Leave empty to allow access to all schemas."
+                  "description": "The PostgreSQL database name to match, as sent in the connection. This is a database, not a schema within it. Pass an empty string to match all databases; omit to leave unchanged."
                 },
                 "role": {
                   "type": "string",
-                  "description": "The PostgreSQL role to restrict access to. Leave empty to allow access for all roles."
+                  "description": "The PostgreSQL role this rule allows from these IP ranges. Pass an empty string to match all roles; omit to leave unchanged. Rules are an allowlist: when any rules exist, connections must match at least one rule, so other roles are blocked unless another rule allows them."
                 },
                 "cidrs": {
                   "type": "array",
                   "items": {
                     "type": "string"
                   },
-                  "description": "List of IPv4 CIDR ranges (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated."
+                  "description": "List of IPv4 CIDR ranges allowed by this rule (e.g., ['192.168.1.0/24', '192.168.1.1/32']). Must contain between 1 and 1500 valid IPv4 addresses or ranges. Only provided fields will be updated."
                 },
                 "description": {
                   "type": "string",
@@ -19384,7 +19776,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_databases` |\n| Database | `write_database` |"
+        "description": "Updates an IP allowlist rule across all branches of the database. Only provided fields are updated. With one or more rules, a connection must match at least one rule or it is blocked.\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_databases` |\n| Database | `write_database` |"
       },
       "delete": {
         "tags": [
@@ -19420,7 +19812,7 @@
         ],
         "responses": {
           "204": {
-            "description": "IP restriction entry deleted successfully. Note: This will also remove the restriction from all database branches.",
+            "description": "IP allowlist entry deleted from the database and all of its branches. If no entries remain, connections from any IP are allowed.",
             "headers": {}
           },
           "401": {
@@ -21838,7 +22230,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/schema-recommendations/{number}": {
@@ -21901,7 +22293,7 @@
             "description": "Internal Server Error"
           }
         },
-        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+        "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases`, `read_insights` |\n| Database | `read_database`, `read_insights` |"
       }
     },
     "/organizations/{organization}/databases/{database}/schema-recommendations/{number}/dismiss": {
@@ -22503,6 +22895,65 @@
           }
         },
         "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_databases` |\n| Database | `write_database` |"
+      }
+    },
+    "/organizations/{organization}/databases/{database}/webhooks/event-types": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "list_webhook_event_types",
+        "summary": "List webhook event types",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "The name of the organization"
+          },
+          {
+            "name": "database",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "The name of the database"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the webhook event types the database supports",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/DatabaseWebhookEventType"
+              }
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "List the webhook event types a database supports\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_database`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
       }
     },
     "/organizations/{organization}/databases/{database}/webhooks/{id}": {
@@ -23849,11 +24300,11 @@
             "name": "engine",
             "type": "string",
             "enum": [
-              "neki"
+              "neki",
+              "postgresql"
             ],
             "in": "query",
-            "required": true,
-            "description": "The database engine to list Postgres versions for."
+            "description": "Filter by database engine. Returns both engines when omitted."
           }
         ],
         "responses": {
@@ -23862,7 +24313,7 @@
             "schema": {
               "type": "array",
               "items": {
-                "$ref": "#/definitions/NekiPostgresVersion"
+                "$ref": "#/definitions/PostgresVersion"
               }
             },
             "headers": {}
@@ -25479,6 +25930,58 @@
         "description": "\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `write_teams`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `write_organization` |"
       }
     },
+    "/organizations/{organization}/webhooks/event-types": {
+      "get": {
+        "tags": [
+          "Webhooks"
+        ],
+        "consumes": [
+          "application/json"
+        ],
+        "operationId": "list_organization_webhook_event_types",
+        "summary": "List organization webhook event types",
+        "parameters": [
+          {
+            "name": "organization",
+            "type": "string",
+            "in": "path",
+            "required": true,
+            "description": "Organization name slug from `list_organizations`. Example: `acme`."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Returns the webhook event types",
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/OrganizationWebhookEventType"
+              }
+            },
+            "headers": {}
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "description": "List the webhook event types available to databases in an organization\n### Authorization\nA service token or OAuth token must have at least one of the following access or scopes in order to use this API endpoint:\n\n**Service Token Accesses**\n `read_database`, `delete_database`, `write_database`, `read_branch`, `delete_branch`, `create_branch`, `rename_branch`, `promote_branches`, `demote_branches`, `delete_production_branch`, `connect_branch`, `connect_production_branch`, `connect_production_read_only_branch`, `delete_branch_password`, `delete_production_branch_password`, `delete_production_read_only_branch_password`, `read_deploy_request`, `create_deploy_request`, `approve_deploy_request`, `read_comment`, `create_comment`, `restore_backup`, `restore_production_branch_backup`, `read_backups`, `write_backups`, `delete_backups`, `delete_production_branch_backups`, `write_branch_vschema`, `write_production_branch_vschema`, `write_branch_topology`, `write_production_branch_topology`, `read_workflow`, `write_workflow`, `delete_workflow`, `read_insights_agent`, `write_insights_agent`\n\n**OAuth Scopes**\n\n | Resource | Scopes |\n| :------- | :---------- |\n| Organization | `read_databases` |\n| Database | `read_database` |"
+      }
+    },
     "/postgres-versions": {
       "get": {
         "tags": [
@@ -25494,11 +25997,11 @@
             "name": "engine",
             "type": "string",
             "enum": [
-              "neki"
+              "neki",
+              "postgresql"
             ],
             "in": "query",
-            "required": true,
-            "description": "The database engine to list Postgres versions for."
+            "description": "Filter by database engine. Returns both engines when omitted."
           }
         ],
         "responses": {
@@ -27978,6 +28481,11 @@
                 "x-nullable": true,
                 "x-experimental": true
               },
+              "default_configuration_profile": {
+                "type": "string",
+                "description": "The name of the default configuration profile for a Neki branch",
+                "x-nullable": true
+              },
               "vtgate_options": {
                 "type": "object",
                 "additionalProperties": true,
@@ -28375,6 +28883,11 @@
           "description": "Beta: for PostgreSQL branches, the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
           "x-nullable": true,
           "x-experimental": true
+        },
+        "default_configuration_profile": {
+          "type": "string",
+          "description": "The name of the default configuration profile for a Neki branch",
+          "x-nullable": true
         },
         "vtgate_options": {
           "type": "object",
@@ -29238,6 +29751,57 @@
         "restart",
         "url",
         "actor"
+      ]
+    },
+    "PostgresVersion": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "The ID of the version"
+        },
+        "engine": {
+          "type": "string",
+          "enum": [
+            "neki",
+            "postgresql"
+          ],
+          "description": "The database engine this version is available for"
+        },
+        "major_version": {
+          "type": "string",
+          "description": "The PostgreSQL major version"
+        },
+        "minor_version": {
+          "type": "string",
+          "description": "The PostgreSQL minor version"
+        },
+        "version": {
+          "type": "string",
+          "description": "The full PostgreSQL version"
+        },
+        "default": {
+          "type": "boolean",
+          "description": "Whether this is the default PostgreSQL version"
+        },
+        "default_for_major_version": {
+          "type": "boolean",
+          "description": "Whether this version is selected when only its PostgreSQL major version is specified"
+        },
+        "preview": {
+          "type": "boolean",
+          "description": "Whether this version is newer than the default PostgreSQL version"
+        }
+      },
+      "required": [
+        "id",
+        "engine",
+        "major_version",
+        "minor_version",
+        "version",
+        "default",
+        "default_for_major_version",
+        "preview"
       ]
     },
     "PaginatedMysqlClusterResizeRequest": {
@@ -32137,18 +32701,18 @@
               },
               "schema": {
                 "type": "string",
-                "description": "The schema name to restrict access to (optional)"
+                "description": "The PostgreSQL database name to match, as sent in the connection. This is a database, not a schema within it. Leave empty or omit to match all databases."
               },
               "role": {
                 "type": "string",
-                "description": "The role to restrict access to (optional)"
+                "description": "The PostgreSQL role this rule allows from these IP ranges. Empty matches all roles. Rules are an allowlist: when any rules exist, connections must match at least one rule, so other roles are blocked unless another rule allows them."
               },
               "cidrs": {
                 "items": {
                   "type": "string"
                 },
                 "type": "array",
-                "description": "List of IPv4 CIDR ranges (maximum 1500 entries)"
+                "description": "List of IPv4 CIDR ranges allowed by this rule (maximum 1500 entries)"
               },
               "description": {
                 "type": "string",
@@ -32227,18 +32791,18 @@
         },
         "schema": {
           "type": "string",
-          "description": "The schema name to restrict access to (optional)"
+          "description": "The PostgreSQL database name to match, as sent in the connection. This is a database, not a schema within it. Leave empty or omit to match all databases."
         },
         "role": {
           "type": "string",
-          "description": "The role to restrict access to (optional)"
+          "description": "The PostgreSQL role this rule allows from these IP ranges. Empty matches all roles. Rules are an allowlist: when any rules exist, connections must match at least one rule, so other roles are blocked unless another rule allows them."
         },
         "cidrs": {
           "items": {
             "type": "string"
           },
           "type": "array",
-          "description": "List of IPv4 CIDR ranges (maximum 1500 entries)"
+          "description": "List of IPv4 CIDR ranges allowed by this rule (maximum 1500 entries)"
         },
         "description": {
           "type": "string",
@@ -34012,7 +34576,7 @@
                     },
                     "restart_required": {
                       "type": "boolean",
-                      "description": "Whether applying the suggestion restarts or replaces database instances"
+                      "description": "Whether applying the suggestion restarts the database or fails it over, interrupting open connections"
                     },
                     "monthly_cost_delta_cents": {
                       "type": "integer",
@@ -34686,7 +35250,7 @@
               },
               "restart_required": {
                 "type": "boolean",
-                "description": "Whether applying the suggestion restarts or replaces database instances"
+                "description": "Whether applying the suggestion restarts the database or fails it over, interrupting open connections"
               },
               "monthly_cost_delta_cents": {
                 "type": "integer",
@@ -36863,43 +37427,6 @@
         "state",
         "created_at",
         "updated_at"
-      ]
-    },
-    "NekiPostgresVersion": {
-      "type": "object",
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "The ID of the version"
-        },
-        "major_version": {
-          "type": "string",
-          "description": "The PostgreSQL major version"
-        },
-        "minor_version": {
-          "type": "string",
-          "description": "The PostgreSQL minor version"
-        },
-        "version": {
-          "type": "string",
-          "description": "The full PostgreSQL version"
-        },
-        "default": {
-          "type": "boolean",
-          "description": "Whether this is the default minor version for its PostgreSQL major version"
-        },
-        "preview": {
-          "type": "boolean",
-          "description": "Whether this version is newer than the default PostgreSQL version"
-        }
-      },
-      "required": [
-        "id",
-        "major_version",
-        "minor_version",
-        "version",
-        "default",
-        "preview"
       ]
     },
     "NekiRouter": {
@@ -49259,6 +49786,23 @@
         "data"
       ]
     },
+    "DatabaseWebhookEventType": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The event name"
+        },
+        "description": {
+          "type": "string",
+          "description": "What the event means"
+        }
+      },
+      "required": [
+        "name",
+        "description"
+      ]
+    },
     "PaginatedDatabaseWebhook": {
       "type": "object",
       "properties": {
@@ -49366,6 +49910,10 @@
                     "deploy_request.queued",
                     "deploy_request.reverted",
                     "deploy_request.schema_applied",
+                    "insights_agent_run.completed",
+                    "insights_agent_run.failed",
+                    "insights_agent_run.skipped",
+                    "insights_agent_run.canceled",
                     "keyspace.storage",
                     "maintenance.scheduled",
                     "maintenance.started",
@@ -49476,6 +50024,10 @@
               "deploy_request.queued",
               "deploy_request.reverted",
               "deploy_request.schema_applied",
+              "insights_agent_run.completed",
+              "insights_agent_run.failed",
+              "insights_agent_run.skipped",
+              "insights_agent_run.canceled",
               "keyspace.storage",
               "maintenance.scheduled",
               "maintenance.started",
@@ -49501,6 +50053,225 @@
         "created_at",
         "updated_at",
         "events"
+      ]
+    },
+    "OrganizationWebhookEventType": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The event name"
+        },
+        "description": {
+          "type": "string",
+          "description": "What the event means"
+        },
+        "database_kinds": {
+          "items": {
+            "type": "string",
+            "enum": [
+              "mysql",
+              "postgresql",
+              "neki"
+            ]
+          },
+          "type": "array",
+          "description": "The database kinds that support the event"
+        }
+      },
+      "required": [
+        "name",
+        "description",
+        "database_kinds"
+      ]
+    },
+    "AuthAttemptExport": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "AuthAttemptExport"
+          ],
+          "description": "The resource type"
+        },
+        "id": {
+          "type": "string",
+          "description": "The ID of the auth attempt export"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "pending",
+            "running",
+            "ready",
+            "failed"
+          ],
+          "description": "The asynchronous export state"
+        },
+        "start_at": {
+          "type": "string",
+          "description": "The inclusive UTC start of the export window"
+        },
+        "end_at": {
+          "type": "string",
+          "description": "The exclusive UTC end of the export window"
+        },
+        "filters": {
+          "type": "object",
+          "properties": {
+            "source_ips": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "description": "Source IP addresses or CIDR ranges",
+              "x-nullable": true
+            },
+            "branches": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "description": "Branch public IDs or database/branch names",
+              "x-nullable": true
+            },
+            "outcomes": {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "allow",
+                  "deny"
+                ]
+              },
+              "type": "array",
+              "description": "Authentication outcomes",
+              "x-nullable": true
+            },
+            "usernames": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "description": "Authentication usernames",
+              "x-nullable": true
+            },
+            "startup_databases": {
+              "items": {
+                "type": "string"
+              },
+              "type": "array",
+              "description": "Startup database names",
+              "x-nullable": true
+            },
+            "failure_reasons": {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "bad_password",
+                  "unknown_user",
+                  "authorization_failed",
+                  "ip_not_allowed",
+                  "other"
+                ]
+              },
+              "type": "array",
+              "description": "Public authentication failure reasons",
+              "x-nullable": true
+            },
+            "backend_routes": {
+              "items": {
+                "type": "string",
+                "enum": [
+                  "postgres",
+                  "pgbouncer",
+                  "vtgate",
+                  "unknown"
+                ]
+              },
+              "type": "array",
+              "description": "Authentication backend routes",
+              "x-nullable": true
+            }
+          }
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "jsonl",
+            "csv",
+            "parquet"
+          ],
+          "description": "The data format inside the ZIP archive"
+        },
+        "resolved_branch_public_ids": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "description": "Resolved branch public IDs"
+        },
+        "created_at": {
+          "type": "string",
+          "description": "When the export was created"
+        },
+        "started_at": {
+          "type": "string",
+          "description": "When export execution first started",
+          "x-nullable": true
+        },
+        "generated_at": {
+          "type": "string",
+          "description": "When export generation started",
+          "x-nullable": true
+        },
+        "finished_at": {
+          "type": "string",
+          "description": "When export generation finished",
+          "x-nullable": true
+        },
+        "expires_at": {
+          "type": "string",
+          "description": "When the generated artifact expires",
+          "x-nullable": true
+        },
+        "expired": {
+          "type": "boolean",
+          "description": "Whether access to the generated artifact has expired"
+        },
+        "failure_reason": {
+          "type": "string",
+          "enum": [
+            "query_too_large",
+            "too_large",
+            "generation_failed",
+            "storage_failed"
+          ],
+          "description": "The stable failure reason when failed",
+          "x-nullable": true
+        },
+        "failure_detail": {
+          "type": "string",
+          "description": "A sanitized explanation of the failure when failed",
+          "x-nullable": true
+        },
+        "recovery_hint": {
+          "type": "string",
+          "description": "Actionable recovery guidance when failed or expired",
+          "x-nullable": true
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "state",
+        "start_at",
+        "end_at",
+        "filters",
+        "format",
+        "resolved_branch_public_ids",
+        "created_at",
+        "expired"
       ]
     },
     "BillingPaymentMethodSetup": {
@@ -51567,7 +52338,7 @@
     },
     {
       "name": "Database Postgres IP restrictions",
-      "description": "          Resources for managing Postgres IP restriction entries for databases.\n\n          Note: This endpoint is only available for PostgreSQL databases. For MySQL databases, use the Database Branch Passwords endpoint.\n"
+      "description": "Resources for managing Postgres IP allowlist (restriction) entries for databases.\n\nRules are an allowlist that applies to all branches of the database, including branches created\nlater. With no rules, every connection is allowed. With one or more rules, a connection must\nmatch at least one rule (IP in `cidrs`, matching `role` if set, and matching `schema` database\nname if set) or it is blocked — scoping a rule to one role or database blocks all other roles\nand databases unless another rule allows them.\n\nNote: This endpoint is only available for PostgreSQL databases. For MySQL databases, use the\nDatabase Branch Passwords endpoint.\n"
     },
     {
       "name": "Database sleeps",
@@ -51682,12 +52453,12 @@
       "description": "          Resources for downloading query insights data.\n"
     },
     {
-      "name": "Dedicated read replica detachments",
-      "description": "          Resources for detaching Postgres dedicated read replicas.\n"
-    },
-    {
       "name": "Dedicated read replicas",
       "description": "          Resources for managing Postgres dedicated read replicas.\n"
+    },
+    {
+      "name": "Dedicated read replica upgrades",
+      "description": "          Resources for upgrading a Postgres dedicated read replica to a new major version.\n"
     },
     {
       "name": "Roles",
@@ -51730,12 +52501,12 @@
       "description": "            Resources for managing deploy requests.\n"
     },
     {
-      "name": "Webhooks",
-      "description": "            Resources for managing database webhooks.\n"
-    },
-    {
       "name": "AuthAttemptExports",
       "description": "            Resources for creating and downloading organization auth attempt exports.\n"
+    },
+    {
+      "name": "AuthAttempts",
+      "description": "            Resources for reading organization auth attempts.\n"
     },
     {
       "name": "Billing payment method setup",
@@ -51825,6 +52596,7 @@
         "database:read_comments": "Read deploy request comments in a database",
         "database:read_database": "Read database information",
         "database:read_deploy_requests": "Read deploy requests in a database",
+        "database:read_insights": "Read Insights query data, schema recommendations, and Insights Agent runs",
         "database:read_live_connections": "Read live connections",
         "database:read_members": "Read members",
         "database:read_production_live_connections": "Read live connections on production branches",
@@ -51863,6 +52635,7 @@
         "organization:read_comments": "Read deploy request comments in an organization",
         "organization:read_databases": "Read organization databases",
         "organization:read_deploy_requests": "Read deploy requests in an organization",
+        "organization:read_insights": "Read Insights query data, schema recommendations, and Insights Agent runs in an organization",
         "organization:read_invoices": "Read organization invoices",
         "organization:read_live_connections": "Read live connections in an organization",
         "organization:read_members": "Read members in an organization",
@@ -51906,8 +52679,5 @@
   "host": "api.planetscale.com",
   "produces": [
     "application/json"
-  ],
-  "x-readme": {
-    "explorer-enabled": false
-  }
+  ]
 }
