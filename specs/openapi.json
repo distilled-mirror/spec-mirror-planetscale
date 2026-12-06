@@ -34871,6 +34871,11 @@
             "description": "Why the run failed or was cancelled",
             "nullable": true
           },
+          "deploy_request_error": {
+            "type": "string",
+            "description": "Why no deploy request could be opened for the migration in the run's pull request",
+            "nullable": true
+          },
           "html_url": {
             "type": "string",
             "description": "The PlanetScale app URL for the run"
@@ -35503,6 +35508,7 @@
           "summary",
           "html_summary",
           "failure_message",
+          "deploy_request_error",
           "html_url",
           "actor",
           "branch",
