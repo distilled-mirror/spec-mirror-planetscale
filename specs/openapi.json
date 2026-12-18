@@ -1328,501 +1328,6 @@
             "description": "Internal Server Error"
           }
         }
-      },
-      "post": {
-        "operationId": "create_organization_custom_role",
-        "tags": [
-          "Organization custom roles"
-        ],
-        "summary": "Create a custom organization role",
-        "description": "\n",
-        "parameters": [
-          {
-            "name": "organization",
-            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "description": "The custom role name"
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "An optional description of the custom role"
-                  },
-                  "permissions": {
-                    "type": "array",
-                    "description": "The actions granted by the custom role. Must include show_organization. Replaces the full set.",
-                    "items": {
-                      "type": "string",
-                      "enum": [
-                        "add_billing_source",
-                        "add_team_member",
-                        "approve_planetscale_admin_access_request",
-                        "cancel_organization_invite",
-                        "create_baa_request",
-                        "create_oauth_application",
-                        "create_production_service_token_grant",
-                        "create_team",
-                        "delete_databases",
-                        "delete_oauth_authorizations",
-                        "delete_oauth_tokens",
-                        "deny_planetscale_admin_access_request",
-                        "destroy_organization",
-                        "destroy_team",
-                        "download_organization_invoice",
-                        "export_auth_attempts",
-                        "invite_organization_member",
-                        "list_baa_requests",
-                        "list_billing_sources",
-                        "list_billing_summaries",
-                        "list_organization_audit_logs",
-                        "list_organization_invitations",
-                        "list_organization_invoices",
-                        "list_planetscale_admin_access_requests",
-                        "manage_all_service_tokens",
-                        "manage_organization_webhooks",
-                        "pay_organization_invoice",
-                        "read_oauth_authorizations",
-                        "read_oauth_trusted_issuers",
-                        "read_oidc_trusts",
-                        "remove_organization_member",
-                        "remove_team_member",
-                        "revoke_planetscale_admin_access",
-                        "update_billing_plan",
-                        "update_bulk_database_accesses",
-                        "update_integration",
-                        "update_organization",
-                        "update_organization_beta_feature",
-                        "update_organization_member",
-                        "update_sso",
-                        "update_team",
-                        "write_oauth_tokens",
-                        "write_oauth_applications",
-                        "create_databases",
-                        "create_schema_recommendation_requests",
-                        "create_service_token",
-                        "create_service_token_grant",
-                        "destroy_service_token",
-                        "destroy_service_token_grant",
-                        "list_databases",
-                        "list_organization_members",
-                        "list_service_token_grants",
-                        "list_service_tokens",
-                        "list_team_members",
-                        "list_teams",
-                        "list_vercel_projects",
-                        "read_metrics_endpoints",
-                        "read_oauth_applications",
-                        "read_oauth_tokens",
-                        "read_organization_webhooks",
-                        "read_schema_recommendations",
-                        "show_database",
-                        "show_organization",
-                        "show_organization_member",
-                        "show_service_token",
-                        "show_service_token_grant",
-                        "show_team",
-                        "show_team_member",
-                        "update_service_token_grant",
-                        "close_schema_recommendations",
-                        "connect_branch_console",
-                        "create_branch",
-                        "create_branch_keyspace",
-                        "create_branch_password",
-                        "delete_backups",
-                        "deploy_deploy_request",
-                        "destroy_branch",
-                        "destroy_branch_keyspace",
-                        "destroy_branch_password",
-                        "list_database_members",
-                        "list_live_connections",
-                        "list_query_stats",
-                        "list_workflows",
-                        "manage_branch_password_cidrs",
-                        "manage_live_connections",
-                        "read_backups",
-                        "read_backup_policies",
-                        "read_database_webhooks",
-                        "read_maintenance_schedules",
-                        "rename_branch",
-                        "request_deploy",
-                        "restore_backup",
-                        "review_deploy_request",
-                        "show_branch",
-                        "show_database_member",
-                        "update_branch_vschema",
-                        "write_backups",
-                        "connect_production_read_only_branch",
-                        "connect_production_read_only_branch_console",
-                        "create_production_read_only_branch_password",
-                        "destroy_production_read_only_branch_password",
-                        "add_database_member",
-                        "add_vercel_integration",
-                        "approve_deploy_request",
-                        "connect_production_branch",
-                        "connect_production_branch_console",
-                        "create_production_branch_keyspace",
-                        "create_production_branch_password",
-                        "create_read_only_region",
-                        "create_workflow",
-                        "delete_production_branch_backups",
-                        "destroy_database",
-                        "destroy_production_branch",
-                        "destroy_production_branch_keyspace",
-                        "destroy_production_branch_password",
-                        "destroy_workflow",
-                        "import_database",
-                        "manage_branch_topology",
-                        "manage_database_branches",
-                        "manage_database_throttler",
-                        "manage_database_webhooks",
-                        "manage_insights_agent",
-                        "manage_production_branch_password_cidrs",
-                        "manage_production_branch_topology",
-                        "manage_production_live_connections",
-                        "remove_database_member",
-                        "rename_production_branch",
-                        "restore_production_branch_backup",
-                        "update_database",
-                        "update_database_beta_feature",
-                        "update_database_billing",
-                        "update_database_member",
-                        "update_maintenance_schedule",
-                        "update_production_branch_vschema",
-                        "write_backup_policies",
-                        "list_production_live_connections"
-                      ]
-                    }
-                  }
-                },
-                "required": [
-                  "name",
-                  "permissions"
-                ]
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "headers": {},
-            "description": "Returns the created custom role",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationCustomRole"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      }
-    },
-    "/organizations/{organization}/custom-roles/{id}": {
-      "patch": {
-        "operationId": "update_organization_custom_role",
-        "tags": [
-          "Organization custom roles"
-        ],
-        "summary": "Update a custom organization role",
-        "description": "\n",
-        "parameters": [
-          {
-            "name": "organization",
-            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "The slug of the custom role",
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "name": {
-                    "type": "string",
-                    "description": "The custom role name"
-                  },
-                  "description": {
-                    "type": "string",
-                    "description": "The description of the custom role"
-                  },
-                  "permissions": {
-                    "type": "array",
-                    "description": "The actions granted by the custom role. Must include show_organization. Replaces the full set when provided.",
-                    "items": {
-                      "type": "string",
-                      "enum": [
-                        "add_billing_source",
-                        "add_team_member",
-                        "approve_planetscale_admin_access_request",
-                        "cancel_organization_invite",
-                        "create_baa_request",
-                        "create_oauth_application",
-                        "create_production_service_token_grant",
-                        "create_team",
-                        "delete_databases",
-                        "delete_oauth_authorizations",
-                        "delete_oauth_tokens",
-                        "deny_planetscale_admin_access_request",
-                        "destroy_organization",
-                        "destroy_team",
-                        "download_organization_invoice",
-                        "export_auth_attempts",
-                        "invite_organization_member",
-                        "list_baa_requests",
-                        "list_billing_sources",
-                        "list_billing_summaries",
-                        "list_organization_audit_logs",
-                        "list_organization_invitations",
-                        "list_organization_invoices",
-                        "list_planetscale_admin_access_requests",
-                        "manage_all_service_tokens",
-                        "manage_organization_webhooks",
-                        "pay_organization_invoice",
-                        "read_oauth_authorizations",
-                        "read_oauth_trusted_issuers",
-                        "read_oidc_trusts",
-                        "remove_organization_member",
-                        "remove_team_member",
-                        "revoke_planetscale_admin_access",
-                        "update_billing_plan",
-                        "update_bulk_database_accesses",
-                        "update_integration",
-                        "update_organization",
-                        "update_organization_beta_feature",
-                        "update_organization_member",
-                        "update_sso",
-                        "update_team",
-                        "write_oauth_tokens",
-                        "write_oauth_applications",
-                        "create_databases",
-                        "create_schema_recommendation_requests",
-                        "create_service_token",
-                        "create_service_token_grant",
-                        "destroy_service_token",
-                        "destroy_service_token_grant",
-                        "list_databases",
-                        "list_organization_members",
-                        "list_service_token_grants",
-                        "list_service_tokens",
-                        "list_team_members",
-                        "list_teams",
-                        "list_vercel_projects",
-                        "read_metrics_endpoints",
-                        "read_oauth_applications",
-                        "read_oauth_tokens",
-                        "read_organization_webhooks",
-                        "read_schema_recommendations",
-                        "show_database",
-                        "show_organization",
-                        "show_organization_member",
-                        "show_service_token",
-                        "show_service_token_grant",
-                        "show_team",
-                        "show_team_member",
-                        "update_service_token_grant",
-                        "close_schema_recommendations",
-                        "connect_branch_console",
-                        "create_branch",
-                        "create_branch_keyspace",
-                        "create_branch_password",
-                        "delete_backups",
-                        "deploy_deploy_request",
-                        "destroy_branch",
-                        "destroy_branch_keyspace",
-                        "destroy_branch_password",
-                        "list_database_members",
-                        "list_live_connections",
-                        "list_query_stats",
-                        "list_workflows",
-                        "manage_branch_password_cidrs",
-                        "manage_live_connections",
-                        "read_backups",
-                        "read_backup_policies",
-                        "read_database_webhooks",
-                        "read_maintenance_schedules",
-                        "rename_branch",
-                        "request_deploy",
-                        "restore_backup",
-                        "review_deploy_request",
-                        "show_branch",
-                        "show_database_member",
-                        "update_branch_vschema",
-                        "write_backups",
-                        "connect_production_read_only_branch",
-                        "connect_production_read_only_branch_console",
-                        "create_production_read_only_branch_password",
-                        "destroy_production_read_only_branch_password",
-                        "add_database_member",
-                        "add_vercel_integration",
-                        "approve_deploy_request",
-                        "connect_production_branch",
-                        "connect_production_branch_console",
-                        "create_production_branch_keyspace",
-                        "create_production_branch_password",
-                        "create_read_only_region",
-                        "create_workflow",
-                        "delete_production_branch_backups",
-                        "destroy_database",
-                        "destroy_production_branch",
-                        "destroy_production_branch_keyspace",
-                        "destroy_production_branch_password",
-                        "destroy_workflow",
-                        "import_database",
-                        "manage_branch_topology",
-                        "manage_database_branches",
-                        "manage_database_throttler",
-                        "manage_database_webhooks",
-                        "manage_insights_agent",
-                        "manage_production_branch_password_cidrs",
-                        "manage_production_branch_topology",
-                        "manage_production_live_connections",
-                        "remove_database_member",
-                        "rename_production_branch",
-                        "restore_production_branch_backup",
-                        "update_database",
-                        "update_database_beta_feature",
-                        "update_database_billing",
-                        "update_database_member",
-                        "update_maintenance_schedule",
-                        "update_production_branch_vschema",
-                        "write_backup_policies",
-                        "list_production_live_connections"
-                      ]
-                    }
-                  }
-                }
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "headers": {},
-            "description": "Returns the updated custom role",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/OrganizationCustomRole"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "delete_organization_custom_role",
-        "tags": [
-          "Organization custom roles"
-        ],
-        "summary": "Delete a custom organization role",
-        "description": "\n",
-        "parameters": [
-          {
-            "name": "organization",
-            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "description": "The slug of the custom role",
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "204": {
-            "headers": {},
-            "description": "Custom role deleted"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
       }
     },
     "/organizations/{organization}/database-subscriptions": {
@@ -2113,6 +1618,16 @@
           },
           {
             "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
+            ]
+          },
+          {
+            "service_token": [
               "promote_branches"
             ]
           },
@@ -2325,6 +1840,19 @@
                     "type": "string",
                     "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. It encrypts backups and EBS volumes (on Metal, backups only) and can't be changed after creation.",
                     "x-experimental": true
+                  },
+                  "backup_bucket": {
+                    "type": "string",
+                    "description": "Beta: for PostgreSQL databases on AWS, the name of an S3 bucket in the database's region that stores its backups and WAL archive. Can't be changed after creation.",
+                    "x-experimental": true
+                  },
+                  "security_group_ids": {
+                    "type": "array",
+                    "description": "Beta: for PostgreSQL databases on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the database's region. Requires an isolated cluster size with Direct-to-DB network peering.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "x-experimental": true
                   }
                 },
                 "required": [
@@ -2490,6 +2018,16 @@
           {
             "service_token": [
               "demote_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
             ]
           },
           {
@@ -3775,6 +3313,14 @@
                   "encryption_key_id": {
                     "type": "string",
                     "description": "Beta: for PostgreSQL databases on AWS, the ARN of a multi-region KMS key. Used when create_database_if_missing creates the database; for an existing database, it must match the database's key.",
+                    "x-experimental": true
+                  },
+                  "security_group_ids": {
+                    "type": "array",
+                    "description": "Beta: for PostgreSQL branch creation, backup restores, and point-in-time recovery on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch's region. Requires an isolated cluster size with Direct-to-DB network peering.",
+                    "items": {
+                      "type": "string"
+                    },
                     "x-experimental": true
                   }
                 },
@@ -8345,6 +7891,14 @@
                         "description": "Re-apply the current minimum disk size to shrink the provisioned disk."
                       }
                     }
+                  },
+                  "security_group_ids": {
+                    "type": "array",
+                    "description": "Beta: for PostgreSQL branches on AWS, up to 30 registered security group IDs from `list_organization_security_groups` in the branch's region. This replaces the current set; omit it to leave them unchanged. Requires an isolated cluster size with Direct-to-DB network peering.",
+                    "items": {
+                      "type": "string"
+                    },
+                    "x-experimental": true
                   }
                 }
               }
@@ -13450,6 +13004,731 @@
         }
       }
     },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards": {
+      "get": {
+        "operationId": "list_external_shards",
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "List external shards for a Neki branch",
+        "description": "\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "description": "If provided, specifies the page offset of returned results",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "description": "If provided, specifies the number of returned results",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "create_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "delete_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "read_branch"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns external shards for the branch",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedNekiExternalShard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_external_shard",
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Create an external shard for a Neki branch",
+        "description": "\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string",
+                    "description": "The name of the external shard"
+                  },
+                  "read_only": {
+                    "type": "boolean",
+                    "description": "Whether the primary sidecar is read-only. Defaults to false."
+                  },
+                  "replicas": {
+                    "type": "integer",
+                    "description": "The number of sidecar replicas for the external shard. Defaults to 0."
+                  },
+                  "cluster_size": {
+                    "type": "string",
+                    "description": "The external sidecar size, such as `PS-20E`, or a full SKU name such as `PS_20E_AWS_X86_NEKI`. Defaults to `PS-10E`."
+                  },
+                  "postgres_branch": {
+                    "type": "string",
+                    "description": "The ID of a PlanetScale Postgres branch in the organization to connect to. Cannot be combined with `primary` or `replica`."
+                  },
+                  "postgres_database": {
+                    "type": "string",
+                    "description": "The database name on the Postgres branch. Defaults to `postgres`. Requires `postgres_branch`. The created role inherits table-owner roles in this database and is deleted with the external shard."
+                  },
+                  "primary": {
+                    "type": "object",
+                    "properties": {
+                      "host": {
+                        "type": "string",
+                        "description": "The hostname or IP address"
+                      },
+                      "database": {
+                        "type": "string",
+                        "description": "The database name"
+                      },
+                      "user": {
+                        "type": "string",
+                        "description": "The username"
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "The password"
+                      },
+                      "port": {
+                        "type": "integer",
+                        "description": "The port number. Defaults to 5432."
+                      },
+                      "ssl_mode": {
+                        "type": "string",
+                        "enum": [
+                          "require"
+                        ],
+                        "description": "The SSL mode. Only `require` is accepted. Defaults to `require`."
+                      }
+                    },
+                    "required": [
+                      "host",
+                      "database",
+                      "user",
+                      "password"
+                    ],
+                    "description": "Primary Postgres connection details. Required unless `postgres_branch` is provided."
+                  },
+                  "replica": {
+                    "type": "object",
+                    "properties": {
+                      "host": {
+                        "type": "string",
+                        "description": "The hostname or IP address"
+                      },
+                      "database": {
+                        "type": "string",
+                        "description": "The database name"
+                      },
+                      "user": {
+                        "type": "string",
+                        "description": "The username"
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "The password"
+                      },
+                      "port": {
+                        "type": "integer",
+                        "description": "The port number. Defaults to 5432."
+                      },
+                      "ssl_mode": {
+                        "type": "string",
+                        "enum": [
+                          "require"
+                        ],
+                        "description": "The SSL mode. Only `require` is accepted. Defaults to `require`."
+                      }
+                    },
+                    "required": [
+                      "host",
+                      "database",
+                      "user",
+                      "password"
+                    ],
+                    "description": "Optional replica Postgres connection details."
+                  }
+                },
+                "required": [
+                  "name"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "headers": {},
+            "description": "Returns the created external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Invalid parameters"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/organizations/{organization}/databases/{database}/branches/{branch}/external-shards/{id}": {
+      "get": {
+        "operationId": "get_external_shard",
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Get an external shard for a Neki branch",
+        "description": "\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "External shard ID from `list_external_shards`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "branch:read_branch"
+            ]
+          },
+          {
+            "oauth2": [
+              "database:read_branches"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:read_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "connect_production_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "create_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "delete_branch"
+            ]
+          },
+          {
+            "service_token": [
+              "read_branch"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "headers": {},
+            "description": "External shard not found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "update_external_shard",
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Update an external shard for a Neki branch",
+        "description": "\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "External shard ID from `list_external_shards`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "replicas": {
+                    "type": "integer",
+                    "description": "The new number of sidecar replicas for the external shard"
+                  },
+                  "cluster_size": {
+                    "type": "string",
+                    "description": "The new external sidecar size, such as `PS-20E`, or a full SKU name such as `PS_20E_AWS_X86_NEKI`"
+                  },
+                  "primary": {
+                    "type": "object",
+                    "properties": {
+                      "host": {
+                        "type": "string",
+                        "description": "The hostname or IP address"
+                      },
+                      "database": {
+                        "type": "string",
+                        "description": "The database name"
+                      },
+                      "user": {
+                        "type": "string",
+                        "description": "The username"
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "The password. Required when `host`, `port`, `user`, or `database` changes."
+                      },
+                      "port": {
+                        "type": "integer",
+                        "description": "The port number"
+                      },
+                      "ssl_mode": {
+                        "type": "string",
+                        "enum": [
+                          "require"
+                        ],
+                        "description": "The SSL mode. Only `require` is accepted."
+                      }
+                    },
+                    "description": "Primary Postgres connection details to update."
+                  },
+                  "replica": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "host": {
+                        "type": "string",
+                        "description": "The hostname or IP address"
+                      },
+                      "database": {
+                        "type": "string",
+                        "description": "The database name"
+                      },
+                      "user": {
+                        "type": "string",
+                        "description": "The username"
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "The password. Required when `host`, `port`, `user`, or `database` changes."
+                      },
+                      "port": {
+                        "type": "integer",
+                        "description": "The port number. Defaults to 5432 when adding a replica."
+                      },
+                      "ssl_mode": {
+                        "type": "string",
+                        "enum": [
+                          "require"
+                        ],
+                        "description": "The SSL mode. Only `require` is accepted. Defaults to `require` when adding a replica."
+                      }
+                    },
+                    "description": "Replica Postgres connection details to update, or null to remove the replica."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the updated external shard",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NekiExternalShard"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "headers": {},
+            "description": "External shard not found"
+          },
+          "422": {
+            "description": "Invalid parameters"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete_external_shard",
+        "tags": [
+          "Neki external shards"
+        ],
+        "summary": "Delete an external shard from a Neki branch",
+        "description": "\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "External shard ID from `list_external_shards`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "headers": {},
+            "description": "External shard deleted"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "headers": {},
+            "description": "External shard not found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
     "/organizations/{organization}/databases/{database}/branches/{branch}/insights": {
       "get": {
         "operationId": "list_branch_queries",
@@ -13824,6 +14103,14 @@
           {
             "description": "Only return runs whose suggestions were all superseded by a newer run",
             "name": "superseded",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "description": "Only return runs with an open pull request or an open or failed branch tuning suggestion",
+            "name": "actionable",
             "in": "query",
             "schema": {
               "type": "boolean"
@@ -17497,7 +17784,7 @@
                       },
                       "storage_bytes": {
                         "type": "integer",
-                        "description": "The disk size in bytes to shrink to. Only applies when `disk_scaling_strategy` is `shrink`. Must be a multiple of 1 GB and no more than the organization's storage limit (4 TB by default). Rejected if any disk is using more than 80% of the requested size."
+                        "description": "The disk size in bytes to shrink to. Only applies when `disk_scaling_strategy` is `shrink`. Must be a multiple of 1 GB, at least 12 GB, and no more than the organization's storage limit (4 TB by default). Rejected if any disk is using more than 80% of the requested size, or if gp3 disks with IOPS set would allow fewer IOPS than they use, at 500 IOPS per GB."
                       }
                     }
                   }
@@ -35063,6 +35350,16 @@
           },
           {
             "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
+            ]
+          },
+          {
+            "service_token": [
               "promote_branches"
             ]
           },
@@ -35330,6 +35627,16 @@
           {
             "service_token": [
               "demote_branches"
+            ]
+          },
+          {
+            "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
             ]
           },
           {
@@ -38246,6 +38553,564 @@
         }
       }
     },
+    "/organizations/{organization}/oidc-trust-providers": {
+      "get": {
+        "operationId": "list_oidc_trust_providers",
+        "tags": [
+          "OIDC trust providers"
+        ],
+        "summary": "List OIDC trust providers",
+        "description": "List the OIDC providers available to an organization and their supported token claims\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Ignored. This endpoint is not paginated and always returns all available providers.",
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "description": "Ignored. This endpoint is not paginated and always returns all available providers.",
+            "name": "per_page",
+            "in": "query",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "security": [
+          {
+            "service_token": [
+              "read_oidc_trusts"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the supported OIDC providers",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedOidcTrustProvider"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/organizations/{organization}/oidc-trusts": {
+      "get": {
+        "operationId": "list_oidc_trusts",
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "List OIDC trusts",
+        "description": "List the OIDC trusts for an organization\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "description": "If provided, specifies the page offset of returned results",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "description": "If provided, specifies the number of returned results",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "security": [
+          {
+            "service_token": [
+              "read_oidc_trusts"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the organization's OIDC trusts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedOidcTrust"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "post": {
+        "operationId": "create_oidc_trust",
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Create an OIDC trust",
+        "description": "Create an OIDC trust to exchange matching OIDC tokens for short-lived service tokens\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "service_token": [
+              "write_oidc_trusts"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "display_name": {
+                    "type": "string",
+                    "description": "The display name of the OIDC trust"
+                  },
+                  "provider": {
+                    "type": "string",
+                    "enum": [
+                      "github_actions",
+                      "depot_ci",
+                      "cursor",
+                      "buildkite",
+                      "aws"
+                    ],
+                    "description": "The OIDC provider that issues trusted tokens"
+                  },
+                  "issuer_url": {
+                    "type": "string",
+                    "description": "The issuer URL of trusted tokens. Required for the `aws` provider (the AWS account's outbound identity federation issuer); not allowed for other providers."
+                  },
+                  "max_ttl_seconds": {
+                    "type": "integer",
+                    "description": "The time to live, in seconds, for service tokens issued by the OIDC trust"
+                  },
+                  "conditions": {
+                    "type": "array",
+                    "description": "Claims that an OIDC token must match exactly",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "claim": {
+                          "type": "string",
+                          "description": "The OIDC token claim that must match"
+                        },
+                        "value": {
+                          "type": "string",
+                          "description": "The value the OIDC token claim must equal"
+                        }
+                      },
+                      "required": [
+                        "claim",
+                        "value"
+                      ]
+                    }
+                  },
+                  "accesses": {
+                    "type": "array",
+                    "description": "Accesses granted to service tokens issued by the OIDC trust",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "access": {
+                          "type": "string",
+                          "description": "The name of the access to grant"
+                        },
+                        "database": {
+                          "type": "string",
+                          "description": "The name of the database the access applies to. Omit for organization-level accesses."
+                        }
+                      },
+                      "required": [
+                        "access"
+                      ]
+                    }
+                  },
+                  "bulk_database_accesses": {
+                    "type": "array",
+                    "description": "Database accesses granted on every database in the organization to service tokens issued by the OIDC trust",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "display_name",
+                  "provider",
+                  "max_ttl_seconds",
+                  "conditions",
+                  "accesses"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "headers": {},
+            "description": "Returns the created OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
+    "/organizations/{organization}/oidc-trusts/{id}": {
+      "get": {
+        "operationId": "get_oidc_trust",
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Get an OIDC trust",
+        "description": "Get an OIDC trust, including its conditions and accesses\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "OIDC trust ID from `list_oidc_trusts`. Example: `aabb12123434`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "service_token": [
+              "read_oidc_trusts"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "patch": {
+        "operationId": "update_oidc_trust",
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Update an OIDC trust",
+        "description": "Update an OIDC trust. Provided conditions, accesses, and bulk database accesses replace the existing ones.\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "OIDC trust ID from `list_oidc_trusts`. Example: `aabb12123434`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "service_token": [
+              "write_oidc_trusts"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "display_name": {
+                    "type": "string",
+                    "description": "The display name of the OIDC trust"
+                  },
+                  "max_ttl_seconds": {
+                    "type": "integer",
+                    "description": "The time to live, in seconds, for service tokens issued by the OIDC trust"
+                  },
+                  "conditions": {
+                    "type": "array",
+                    "description": "Claims that an OIDC token must match exactly",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "claim": {
+                          "type": "string",
+                          "description": "The OIDC token claim that must match"
+                        },
+                        "value": {
+                          "type": "string",
+                          "description": "The value the OIDC token claim must equal"
+                        }
+                      },
+                      "required": [
+                        "claim",
+                        "value"
+                      ]
+                    }
+                  },
+                  "accesses": {
+                    "type": "array",
+                    "description": "Accesses granted to service tokens issued by the OIDC trust",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "access": {
+                          "type": "string",
+                          "description": "The name of the access to grant"
+                        },
+                        "database": {
+                          "type": "string",
+                          "description": "The name of the database the access applies to. Omit for organization-level accesses."
+                        }
+                      },
+                      "required": [
+                        "access"
+                      ]
+                    }
+                  },
+                  "bulk_database_accesses": {
+                    "type": "array",
+                    "description": "Database accesses granted on every database in the organization to service tokens issued by the OIDC trust",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the updated OIDC trust",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OidcTrust"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      },
+      "delete": {
+        "operationId": "delete_oidc_trust",
+        "tags": [
+          "OIDC trusts"
+        ],
+        "summary": "Delete an OIDC trust",
+        "description": "Delete an OIDC trust and expire any active service tokens it issued\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "OIDC trust ID from `list_oidc_trusts`. Example: `aabb12123434`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "service_token": [
+              "write_oidc_trusts"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "headers": {},
+            "description": "OIDC trust deleted successfully"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
+      }
+    },
     "/organizations/{organization}/postgres-versions": {
       "get": {
         "operationId": "list_organization_postgres_versions",
@@ -38410,6 +39275,427 @@
             "description": "Internal Server Error"
           }
         }
+      }
+    },
+    "/organizations/{organization}/security-groups": {
+      "get": {
+        "operationId": "list_organization_security_groups",
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "List security groups",
+        "description": "List the registered AWS security groups for an organization\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page",
+            "description": "If provided, specifies the page offset of returned results",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 1
+            }
+          },
+          {
+            "name": "per_page",
+            "description": "If provided, specifies the number of returned results",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "default": 25
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "organization:read_organization"
+            ]
+          },
+          {
+            "oauth2": [
+              "user:read_organizations"
+            ]
+          },
+          {
+            "service_token": [
+              "read_organization"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the registered security groups",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedSecurityGroup"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-experimental": true
+      },
+      "post": {
+        "operationId": "create_organization_security_group",
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Register a security group",
+        "description": "Register an AWS security group for an organization in a region\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "organization:write_organization"
+            ]
+          },
+          {
+            "service_token": [
+              "write_security_groups"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "region": {
+                    "type": "string",
+                    "description": "The slug or ID of the AWS region"
+                  },
+                  "group_id": {
+                    "type": "string",
+                    "description": "The AWS security group ID (`sg-` followed by 8 or 17 lowercase hex characters)"
+                  },
+                  "owner_id": {
+                    "type": "string",
+                    "description": "The 12-digit AWS account ID that owns the security group"
+                  },
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "An optional description for the security group"
+                  }
+                },
+                "required": [
+                  "region",
+                  "group_id",
+                  "owner_id"
+                ]
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "headers": {},
+            "description": "Returns the registered security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-experimental": true
+      }
+    },
+    "/organizations/{organization}/security-groups/{id}": {
+      "get": {
+        "operationId": "get_organization_security_group",
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Get a security group",
+        "description": "Get a registered AWS security group\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Security group ID from `list_organization_security_groups`. Example: `aabb12123434`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "organization:read_organization"
+            ]
+          },
+          {
+            "oauth2": [
+              "user:read_organizations"
+            ]
+          },
+          {
+            "service_token": [
+              "read_organization"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-experimental": true
+      },
+      "patch": {
+        "operationId": "update_organization_security_group",
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Update a security group",
+        "description": "Update a registered AWS security group's description\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Security group ID from `list_organization_security_groups`. Example: `aabb12123434`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "organization:write_organization"
+            ]
+          },
+          {
+            "service_token": [
+              "write_security_groups"
+            ]
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "description": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "A description for the security group. Pass `null` to clear it."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the updated security group",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-experimental": true
+      },
+      "delete": {
+        "operationId": "delete_organization_security_group",
+        "tags": [
+          "Organization security groups"
+        ],
+        "summary": "Delete a security group",
+        "description": "Delete a registered AWS security group. Security groups in use by a branch or an unfinished branch change can't be deleted.\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Security group ID from `list_organization_security_groups`. Example: `aabb12123434`.",
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "organization:write_organization"
+            ]
+          },
+          {
+            "service_token": [
+              "write_security_groups"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "headers": {},
+            "description": "Security group deleted"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        },
+        "x-experimental": true
       }
     },
     "/organizations/{organization}/service-tokens": {
@@ -40577,6 +41863,16 @@
           },
           {
             "service_token": [
+              "list_live_connections"
+            ]
+          },
+          {
+            "service_token": [
+              "list_production_live_connections"
+            ]
+          },
+          {
+            "service_token": [
               "promote_branches"
             ]
           },
@@ -41046,12 +42342,8 @@
       "description": "Resources for managing OAuth tokens."
     },
     {
-      "name": "OAuth trusted issuers",
-      "description": "Resources for managing the issuers an organization trusts to sign identity assertions,\nwhich Claude exchanges for access tokens for the organization's members."
-    },
-    {
       "name": "OIDC trust providers",
-      "description": "Resources for listing the OIDC providers that OIDC trusts can trust and the claims of their\ntokens."
+      "description": "Resources for listing the OIDC providers supported for OIDC trusts and their token claims."
     },
     {
       "name": "OIDC trusts",
@@ -41063,7 +42355,7 @@
     },
     {
       "name": "Organization custom roles",
-      "description": "Resources for managing custom roles in an organization. Organization members who can list\nmembers can list custom roles. Only organization administrators can create, update, and delete\nthem. Service tokens and OAuth applications cannot create, update, or delete custom roles.\nEvery custom role must include the show_organization permission. Custom roles cannot grant\ncustom-role management. A custom role cannot be deleted while an organization member or an\nactive invitation uses it."
+      "description": "Resources for listing custom roles in an organization. Organization members who can list\nmembers can list custom roles."
     },
     {
       "name": "Organization invitations",
@@ -41079,7 +42371,7 @@
     },
     {
       "name": "Organization security groups",
-      "description": "Resources for registering AWS security groups for an organization's Postgres databases."
+      "description": "Resources for registering and managing AWS security groups for an organization's PostgreSQL databases."
     },
     {
       "name": "Organization SSO",
@@ -43875,6 +45167,14 @@
               "null"
             ],
             "description": "Beta: the ARN of the multi-region KMS key that encrypts the database's backups and EBS volumes (on Metal, backups only)",
+            "x-experimental": true
+          },
+          "backup_bucket": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Beta: the S3 bucket that stores the database's backups and WAL archive",
             "x-experimental": true
           }
         },
@@ -47771,7 +49071,7 @@
                     "string",
                     "null"
                   ],
-                  "description": "The value when the suggestion was last checked"
+                  "description": "The value the suggestion was made against"
                 },
                 "proposed_value": {
                   "type": "string",
@@ -47922,6 +49222,13 @@
                   ],
                   "description": "Why the suggestion was skipped or could not be applied"
                 },
+                "blocked_reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "Why the suggestion can't be applied yet, such as a resize of its keyspace, shard, or cluster in progress"
+                },
                 "superseded_by_run_number": {
                   "type": [
                     "integer",
@@ -47956,6 +49263,7 @@
                 "state",
                 "expires_at",
                 "error",
+                "blocked_reason",
                 "superseded_by_run_number",
                 "created_at",
                 "updated_at"
@@ -48398,7 +49706,7 @@
               "string",
               "null"
             ],
-            "description": "The value when the suggestion was last checked"
+            "description": "The value the suggestion was made against"
           },
           "proposed_value": {
             "type": "string",
@@ -48549,6 +49857,13 @@
             ],
             "description": "Why the suggestion was skipped or could not be applied"
           },
+          "blocked_reason": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Why the suggestion can't be applied yet, such as a resize of its keyspace, shard, or cluster in progress"
+          },
           "superseded_by_run_number": {
             "type": [
               "integer",
@@ -48583,6 +49898,7 @@
           "state",
           "expires_at",
           "error",
+          "blocked_reason",
           "superseded_by_run_number",
           "created_at",
           "updated_at"
@@ -49607,6 +50923,149 @@
           "url"
         ]
       },
+      "NekiExternalShard": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the external shard"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the external shard"
+          },
+          "cluster_name": {
+            "type": "string",
+            "description": "The name of the external sidecar size SKU"
+          },
+          "cluster_display_name": {
+            "type": "string",
+            "description": "The display name of the external sidecar size SKU"
+          },
+          "replicas": {
+            "type": "integer",
+            "description": "The number of sidecar replicas for the external shard"
+          },
+          "read_only": {
+            "type": "boolean",
+            "description": "Whether the primary sidecar is read-only"
+          },
+          "ready": {
+            "type": "boolean",
+            "description": "Whether the external shard has been created on the cluster"
+          },
+          "postgres_branch_connected": {
+            "type": "boolean",
+            "description": "Whether the external shard is connected to a PlanetScale Postgres branch"
+          },
+          "primary": {
+            "type": "object",
+            "properties": {
+              "host": {
+                "type": "string",
+                "description": "The hostname or IP address"
+              },
+              "port": {
+                "type": "integer",
+                "description": "The port number"
+              },
+              "database": {
+                "type": "string",
+                "description": "The database name"
+              },
+              "user": {
+                "type": "string",
+                "description": "The username"
+              },
+              "ssl_mode": {
+                "type": "string",
+                "enum": [
+                  "disable",
+                  "prefer",
+                  "require"
+                ],
+                "description": "The SSL mode. New and updated connections always use `require`."
+              }
+            },
+            "required": [
+              "host",
+              "port",
+              "database",
+              "user",
+              "ssl_mode"
+            ],
+            "description": "The primary Postgres connection"
+          },
+          "replica": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "host": {
+                "type": "string",
+                "description": "The hostname or IP address"
+              },
+              "port": {
+                "type": "integer",
+                "description": "The port number"
+              },
+              "database": {
+                "type": "string",
+                "description": "The database name"
+              },
+              "user": {
+                "type": "string",
+                "description": "The username"
+              },
+              "ssl_mode": {
+                "type": "string",
+                "enum": [
+                  "disable",
+                  "prefer",
+                  "require"
+                ],
+                "description": "The SSL mode. New and updated connections always use `require`."
+              }
+            },
+            "required": [
+              "host",
+              "port",
+              "database",
+              "user",
+              "ssl_mode"
+            ],
+            "description": "The replica Postgres connection, or null if not configured"
+          },
+          "billing_starts_at": {
+            "type": "string",
+            "description": "When billing starts for the external shard"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the external shard was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the external shard was last updated"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "cluster_name",
+          "cluster_display_name",
+          "replicas",
+          "read_only",
+          "ready",
+          "postgres_branch_connected",
+          "primary",
+          "replica",
+          "billing_starts_at",
+          "created_at",
+          "updated_at"
+        ]
+      },
       "NekiParameter": {
         "type": "object",
         "properties": {
@@ -50298,6 +51757,172 @@
           "all_scopes_by_resource"
         ]
       },
+      "OidcTrust": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the OIDC trust"
+          },
+          "display_name": {
+            "type": "string",
+            "description": "The display name of the OIDC trust"
+          },
+          "provider": {
+            "type": "string",
+            "enum": [
+              "github_actions",
+              "depot_ci",
+              "cursor",
+              "buildkite",
+              "aws"
+            ],
+            "description": "The OIDC provider that issues trusted tokens"
+          },
+          "issuer_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The issuer URL of trusted tokens for providers that require a per-trust issuer, or null otherwise"
+          },
+          "audience": {
+            "type": "string",
+            "description": "The audience (`aud`) claim required in OIDC tokens exchanged with the OIDC trust"
+          },
+          "max_ttl_seconds": {
+            "type": "integer",
+            "description": "The time to live, in seconds, for service tokens issued by the OIDC trust"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the OIDC trust was created"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the OIDC trust was last updated"
+          },
+          "conditions": {
+            "type": "array",
+            "description": "The claims an OIDC token must match to be exchanged for a service token",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The ID of the OIDC trust condition"
+                },
+                "claim": {
+                  "type": "string",
+                  "description": "The OIDC token claim that must match"
+                },
+                "value": {
+                  "type": "string",
+                  "description": "The value the OIDC token claim must equal"
+                }
+              },
+              "required": [
+                "id",
+                "claim",
+                "value"
+              ]
+            }
+          },
+          "accesses": {
+            "type": "array",
+            "description": "The accesses granted to service tokens issued by the OIDC trust",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The ID of the OIDC trust access"
+                },
+                "access": {
+                  "type": "string",
+                  "description": "The access granted to service tokens issued by the OIDC trust"
+                },
+                "resource_name": {
+                  "type": "string",
+                  "description": "The name of the resource the access applies to"
+                },
+                "resource_id": {
+                  "type": "string",
+                  "description": "The ID of the resource the access applies to"
+                },
+                "resource_type": {
+                  "type": "string",
+                  "description": "The type of the resource the access applies to"
+                },
+                "resource": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "description": "The ID for the resource"
+                    },
+                    "name": {
+                      "type": "string",
+                      "description": "The name for the resource"
+                    },
+                    "created_at": {
+                      "type": "string",
+                      "description": "When the resource was created"
+                    },
+                    "updated_at": {
+                      "type": "string",
+                      "description": "When the resource was last updated"
+                    },
+                    "deleted_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "When the resource was deleted, if deleted"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "created_at",
+                    "updated_at",
+                    "deleted_at"
+                  ],
+                  "description": "The resource the access applies to"
+                }
+              },
+              "required": [
+                "id",
+                "access",
+                "resource_name",
+                "resource_id",
+                "resource_type",
+                "resource"
+              ]
+            }
+          },
+          "bulk_database_accesses": {
+            "type": "array",
+            "description": "The database accesses granted on every database in the organization to service tokens issued by the OIDC trust",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "display_name",
+          "provider",
+          "issuer_url",
+          "audience",
+          "max_ttl_seconds",
+          "created_at",
+          "updated_at",
+          "conditions",
+          "accesses",
+          "bulk_database_accesses"
+        ]
+      },
       "Organization": {
         "type": "object",
         "properties": {
@@ -50438,201 +52063,6 @@
           "llm_usage_blocked",
           "mcp_access_level",
           "multiple_admins_required_for_database_deletion"
-        ]
-      },
-      "OrganizationCustomRole": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "string",
-            "description": "The ID of the custom role"
-          },
-          "name": {
-            "type": "string",
-            "description": "The name of the custom role"
-          },
-          "slug": {
-            "type": "string",
-            "description": "The unique slug of the custom role in the organization"
-          },
-          "description": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The description of the custom role"
-          },
-          "permissions": {
-            "type": "array",
-            "description": "The permissions granted by the custom role. Must include show_organization.",
-            "items": {
-              "type": "object",
-              "properties": {
-                "action": {
-                  "type": "string",
-                  "enum": [
-                    "add_billing_source",
-                    "add_team_member",
-                    "approve_planetscale_admin_access_request",
-                    "cancel_organization_invite",
-                    "create_baa_request",
-                    "create_oauth_application",
-                    "create_production_service_token_grant",
-                    "create_team",
-                    "delete_databases",
-                    "delete_oauth_authorizations",
-                    "delete_oauth_tokens",
-                    "deny_planetscale_admin_access_request",
-                    "destroy_organization",
-                    "destroy_team",
-                    "download_organization_invoice",
-                    "export_auth_attempts",
-                    "invite_organization_member",
-                    "list_baa_requests",
-                    "list_billing_sources",
-                    "list_billing_summaries",
-                    "list_organization_audit_logs",
-                    "list_organization_invitations",
-                    "list_organization_invoices",
-                    "list_planetscale_admin_access_requests",
-                    "manage_all_service_tokens",
-                    "manage_organization_webhooks",
-                    "pay_organization_invoice",
-                    "read_oauth_authorizations",
-                    "read_oauth_trusted_issuers",
-                    "read_oidc_trusts",
-                    "remove_organization_member",
-                    "remove_team_member",
-                    "revoke_planetscale_admin_access",
-                    "update_billing_plan",
-                    "update_bulk_database_accesses",
-                    "update_integration",
-                    "update_organization",
-                    "update_organization_beta_feature",
-                    "update_organization_member",
-                    "update_sso",
-                    "update_team",
-                    "write_oauth_tokens",
-                    "write_oauth_applications",
-                    "create_databases",
-                    "create_schema_recommendation_requests",
-                    "create_service_token",
-                    "create_service_token_grant",
-                    "destroy_service_token",
-                    "destroy_service_token_grant",
-                    "list_databases",
-                    "list_organization_members",
-                    "list_service_token_grants",
-                    "list_service_tokens",
-                    "list_team_members",
-                    "list_teams",
-                    "list_vercel_projects",
-                    "read_metrics_endpoints",
-                    "read_oauth_applications",
-                    "read_oauth_tokens",
-                    "read_organization_webhooks",
-                    "read_schema_recommendations",
-                    "show_database",
-                    "show_organization",
-                    "show_organization_member",
-                    "show_service_token",
-                    "show_service_token_grant",
-                    "show_team",
-                    "show_team_member",
-                    "update_service_token_grant",
-                    "close_schema_recommendations",
-                    "connect_branch_console",
-                    "create_branch",
-                    "create_branch_keyspace",
-                    "create_branch_password",
-                    "delete_backups",
-                    "deploy_deploy_request",
-                    "destroy_branch",
-                    "destroy_branch_keyspace",
-                    "destroy_branch_password",
-                    "list_database_members",
-                    "list_live_connections",
-                    "list_query_stats",
-                    "list_workflows",
-                    "manage_branch_password_cidrs",
-                    "manage_live_connections",
-                    "read_backups",
-                    "read_backup_policies",
-                    "read_database_webhooks",
-                    "read_maintenance_schedules",
-                    "rename_branch",
-                    "request_deploy",
-                    "restore_backup",
-                    "review_deploy_request",
-                    "show_branch",
-                    "show_database_member",
-                    "update_branch_vschema",
-                    "write_backups",
-                    "connect_production_read_only_branch",
-                    "connect_production_read_only_branch_console",
-                    "create_production_read_only_branch_password",
-                    "destroy_production_read_only_branch_password",
-                    "add_database_member",
-                    "add_vercel_integration",
-                    "approve_deploy_request",
-                    "connect_production_branch",
-                    "connect_production_branch_console",
-                    "create_production_branch_keyspace",
-                    "create_production_branch_password",
-                    "create_read_only_region",
-                    "create_workflow",
-                    "delete_production_branch_backups",
-                    "destroy_database",
-                    "destroy_production_branch",
-                    "destroy_production_branch_keyspace",
-                    "destroy_production_branch_password",
-                    "destroy_workflow",
-                    "import_database",
-                    "manage_branch_topology",
-                    "manage_database_branches",
-                    "manage_database_throttler",
-                    "manage_database_webhooks",
-                    "manage_insights_agent",
-                    "manage_production_branch_password_cidrs",
-                    "manage_production_branch_topology",
-                    "manage_production_live_connections",
-                    "remove_database_member",
-                    "rename_production_branch",
-                    "restore_production_branch_backup",
-                    "update_database",
-                    "update_database_beta_feature",
-                    "update_database_billing",
-                    "update_database_member",
-                    "update_maintenance_schedule",
-                    "update_production_branch_vschema",
-                    "write_backup_policies",
-                    "list_production_live_connections"
-                  ],
-                  "description": "The action granted by the custom role"
-                }
-              },
-              "required": [
-                "action"
-              ]
-            }
-          },
-          "created_at": {
-            "type": "string",
-            "description": "When the custom role was created"
-          },
-          "updated_at": {
-            "type": "string",
-            "description": "When the custom role was last updated"
-          }
-        },
-        "required": [
-          "id",
-          "name",
-          "slug",
-          "description",
-          "permissions",
-          "created_at",
-          "updated_at"
         ]
       },
       "OrganizationDomain": {
@@ -54659,6 +56089,77 @@
           "data"
         ]
       },
+      "PaginatedNekiExternalShard": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \"list\" for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "total_count": {
+            "type": "integer",
+            "description": "The total number of matching results"
+          },
+          "total_pages": {
+            "type": "integer",
+            "description": "The total number of pages of matching results"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/NekiExternalShard"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "total_count",
+          "total_pages",
+          "data"
+        ]
+      },
       "PaginatedNekiShard": {
         "type": "object",
         "properties": {
@@ -54801,6 +56302,233 @@
           "data"
         ]
       },
+      "PaginatedOidcTrust": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \"list\" for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OidcTrust"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "data"
+        ]
+      },
+      "PaginatedOidcTrustProvider": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \"list\" for paginated responses."
+          },
+          "current_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "github_actions",
+                    "depot_ci",
+                    "cursor",
+                    "buildkite",
+                    "aws"
+                  ],
+                  "description": "The name of the OIDC provider"
+                },
+                "display_name": {
+                  "type": "string",
+                  "description": "The human-readable name of the OIDC provider"
+                },
+                "issuer": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The issuer URL for tokens from the OIDC provider, or null when each OIDC trust sets its own issuer"
+                },
+                "issuer_url": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "label": {
+                      "type": "string",
+                      "description": "The human-readable label for the issuer URL field"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "Help text for the issuer URL field"
+                    },
+                    "placeholder": {
+                      "type": "string",
+                      "description": "An example issuer URL"
+                    }
+                  },
+                  "required": [
+                    "label",
+                    "description",
+                    "placeholder"
+                  ],
+                  "description": "Metadata for the issuer URL field when each OIDC trust sets its own issuer, or null when the provider has a fixed issuer"
+                },
+                "required_claims": {
+                  "type": "array",
+                  "description": "The claim names that every OIDC trust for this provider must include in its conditions",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claims": {
+                  "type": "array",
+                  "description": "The token claims supported in conditions for this provider",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "The name of the claim"
+                      },
+                      "label": {
+                        "type": "string",
+                        "description": "The human-readable label for the claim"
+                      },
+                      "description": {
+                        "type": "string",
+                        "description": "A description of the claim"
+                      },
+                      "required": {
+                        "type": "boolean",
+                        "description": "Whether every OIDC trust for this provider must include a condition for this claim"
+                      },
+                      "placeholder": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "description": "An example value for the claim"
+                      }
+                    },
+                    "required": [
+                      "name",
+                      "label",
+                      "description",
+                      "required"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "display_name",
+                "issuer",
+                "issuer_url",
+                "required_claims",
+                "claims"
+              ]
+            }
+          }
+        },
+        "required": [
+          "type",
+          "next_page",
+          "prev_page",
+          "data"
+        ]
+      },
       "PaginatedOrganization": {
         "type": "object",
         "properties": {
@@ -54916,7 +56644,199 @@
           "data": {
             "type": "array",
             "items": {
-              "$ref": "#/components/schemas/OrganizationCustomRole"
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "description": "The ID of the custom role"
+                },
+                "name": {
+                  "type": "string",
+                  "description": "The name of the custom role"
+                },
+                "slug": {
+                  "type": "string",
+                  "description": "The unique slug of the custom role in the organization"
+                },
+                "description": {
+                  "type": [
+                    "string",
+                    "null"
+                  ],
+                  "description": "The description of the custom role"
+                },
+                "permissions": {
+                  "type": "array",
+                  "description": "The permissions granted by the custom role. Must include show_organization.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "enum": [
+                          "add_billing_source",
+                          "add_team_member",
+                          "approve_planetscale_admin_access_request",
+                          "cancel_organization_invite",
+                          "create_baa_request",
+                          "create_oauth_application",
+                          "create_production_service_token_grant",
+                          "create_team",
+                          "delete_databases",
+                          "delete_oauth_authorizations",
+                          "delete_oauth_tokens",
+                          "deny_planetscale_admin_access_request",
+                          "destroy_organization",
+                          "destroy_team",
+                          "download_organization_invoice",
+                          "export_auth_attempts",
+                          "invite_organization_member",
+                          "list_baa_requests",
+                          "list_billing_sources",
+                          "list_billing_summaries",
+                          "list_organization_audit_logs",
+                          "list_organization_invitations",
+                          "list_organization_invoices",
+                          "list_planetscale_admin_access_requests",
+                          "manage_all_service_tokens",
+                          "manage_organization_webhooks",
+                          "pay_organization_invoice",
+                          "read_oauth_authorizations",
+                          "read_oauth_trusted_issuers",
+                          "read_oidc_trusts",
+                          "remove_organization_member",
+                          "remove_team_member",
+                          "revoke_planetscale_admin_access",
+                          "update_billing_plan",
+                          "update_bulk_database_accesses",
+                          "update_integration",
+                          "update_organization",
+                          "update_organization_beta_feature",
+                          "update_organization_member",
+                          "update_sso",
+                          "update_team",
+                          "write_oauth_tokens",
+                          "write_oauth_applications",
+                          "create_databases",
+                          "create_schema_recommendation_requests",
+                          "create_service_token",
+                          "create_service_token_grant",
+                          "destroy_service_token",
+                          "destroy_service_token_grant",
+                          "list_databases",
+                          "list_organization_members",
+                          "list_service_token_grants",
+                          "list_service_tokens",
+                          "list_team_members",
+                          "list_teams",
+                          "list_vercel_projects",
+                          "read_metrics_endpoints",
+                          "read_oauth_applications",
+                          "read_oauth_tokens",
+                          "read_organization_webhooks",
+                          "read_schema_recommendations",
+                          "show_database",
+                          "show_organization",
+                          "show_organization_member",
+                          "show_service_token",
+                          "show_service_token_grant",
+                          "show_team",
+                          "show_team_member",
+                          "update_service_token_grant",
+                          "close_schema_recommendations",
+                          "connect_branch_console",
+                          "create_branch",
+                          "create_branch_keyspace",
+                          "create_branch_password",
+                          "delete_backups",
+                          "deploy_deploy_request",
+                          "destroy_branch",
+                          "destroy_branch_keyspace",
+                          "destroy_branch_password",
+                          "list_database_members",
+                          "list_live_connections",
+                          "list_query_stats",
+                          "list_workflows",
+                          "manage_branch_password_cidrs",
+                          "manage_live_connections",
+                          "read_backups",
+                          "read_backup_policies",
+                          "read_database_webhooks",
+                          "read_maintenance_schedules",
+                          "rename_branch",
+                          "request_deploy",
+                          "restore_backup",
+                          "review_deploy_request",
+                          "show_branch",
+                          "show_database_member",
+                          "update_branch_vschema",
+                          "write_backups",
+                          "connect_production_read_only_branch",
+                          "connect_production_read_only_branch_console",
+                          "create_production_read_only_branch_password",
+                          "destroy_production_read_only_branch_password",
+                          "add_database_member",
+                          "add_vercel_integration",
+                          "approve_deploy_request",
+                          "connect_production_branch",
+                          "connect_production_branch_console",
+                          "create_production_branch_keyspace",
+                          "create_production_branch_password",
+                          "create_read_only_region",
+                          "create_workflow",
+                          "delete_production_branch_backups",
+                          "destroy_database",
+                          "destroy_production_branch",
+                          "destroy_production_branch_keyspace",
+                          "destroy_production_branch_password",
+                          "destroy_workflow",
+                          "import_database",
+                          "manage_branch_topology",
+                          "manage_database_branches",
+                          "manage_database_throttler",
+                          "manage_database_webhooks",
+                          "manage_insights_agent",
+                          "manage_production_branch_password_cidrs",
+                          "manage_production_branch_topology",
+                          "manage_production_live_connections",
+                          "remove_database_member",
+                          "rename_production_branch",
+                          "restore_production_branch_backup",
+                          "update_database",
+                          "update_database_beta_feature",
+                          "update_database_billing",
+                          "update_database_member",
+                          "update_maintenance_schedule",
+                          "update_production_branch_vschema",
+                          "write_backup_policies",
+                          "list_production_live_connections"
+                        ],
+                        "description": "The action granted by the custom role"
+                      }
+                    },
+                    "required": [
+                      "action"
+                    ]
+                  }
+                },
+                "created_at": {
+                  "type": "string",
+                  "description": "When the custom role was created"
+                },
+                "updated_at": {
+                  "type": "string",
+                  "description": "When the custom role was last updated"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "slug",
+                "description",
+                "permissions",
+                "created_at",
+                "updated_at"
+              ]
             }
           }
         },
@@ -56900,6 +58820,67 @@
           "data"
         ]
       },
+      "PaginatedSecurityGroup": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "description": "The response type. Always \"list\" for paginated responses."
+          },
+          "current_page": {
+            "type": "integer",
+            "description": "The current page number"
+          },
+          "per_page": {
+            "type": "integer",
+            "description": "The maximum number of results per page"
+          },
+          "next_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The next page number, or null when this is the last page"
+          },
+          "next_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The next page of results, or null when this is the last page"
+          },
+          "prev_page": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The previous page number, or null when this is the first page"
+          },
+          "prev_page_url": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The previous page of results, or null when this is the first page"
+          },
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SecurityGroup"
+            }
+          }
+        },
+        "required": [
+          "type",
+          "current_page",
+          "per_page",
+          "next_page",
+          "next_page_url",
+          "prev_page",
+          "prev_page_url",
+          "data"
+        ]
+      },
       "PaginatedServiceToken": {
         "type": "object",
         "properties": {
@@ -58080,6 +60061,10 @@
             "type": "integer",
             "description": "How many more times the maintenance can be rescheduled"
           },
+          "reschedulable": {
+            "type": "boolean",
+            "description": "Whether this maintenance can be rescheduled at all"
+          },
           "branch": {
             "type": "object",
             "properties": {
@@ -58136,6 +60121,7 @@
           "not_after",
           "completed_at",
           "reschedules_remaining",
+          "reschedulable",
           "branch",
           "available_times"
         ]
@@ -60676,6 +62662,162 @@
           "dismissed_at",
           "closed_by_deploy_request",
           "dismissed_by"
+        ]
+      },
+      "SecurityGroup": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "The ID of the security group"
+          },
+          "group_id": {
+            "type": "string",
+            "description": "The AWS security group ID (e.g., sg-0123456789abcdef0)"
+          },
+          "owner_id": {
+            "type": "string",
+            "description": "The 12-digit AWS account ID that owns the security group"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The description for the security group"
+          },
+          "region": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "description": "The ID of the region"
+              },
+              "provider": {
+                "type": "string",
+                "description": "Provider for the region (ex. AWS)"
+              },
+              "enabled": {
+                "type": "boolean",
+                "description": "Whether or not the region is currently active"
+              },
+              "public_ip_addresses": {
+                "type": "array",
+                "description": "Public IP addresses for the region",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "display_name": {
+                "type": "string",
+                "description": "Name of the region"
+              },
+              "location": {
+                "type": "string",
+                "description": "Location of the region"
+              },
+              "slug": {
+                "type": "string",
+                "description": "The slug of the region"
+              },
+              "current_default": {
+                "type": "boolean",
+                "description": "True if the region is the default for new branch creation"
+              },
+              "mysql_supported": {
+                "type": "boolean",
+                "description": "Whether the region supports MySQL/Vitess databases"
+              },
+              "postgresql_supported": {
+                "type": "boolean",
+                "description": "Whether the region supports PostgreSQL databases"
+              },
+              "neki_supported": {
+                "type": "boolean",
+                "description": "Whether the region supports Neki databases"
+              },
+              "tenancy": {
+                "type": "string",
+                "enum": [
+                  "shared",
+                  "single",
+                  "managed"
+                ],
+                "description": "Whether the region is shared, or private to the organization (single or managed)"
+              },
+              "available": {
+                "type": [
+                  "boolean",
+                  "null"
+                ],
+                "description": "Whether new databases can be created in the region"
+              },
+              "availability_zones": {
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "description": "Availability zones in this region",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "Provider availability zone name in the account where the database is deployed (e.g. us-east-1a)"
+                    },
+                    "id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Provider availability zone ID when available (e.g. AWS use1-az1)."
+                    },
+                    "default": {
+                      "type": "boolean",
+                      "description": "Whether this zone is in the caller-stable default selection of three (seeded by the authenticated user or service token)"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "id",
+                    "default"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "id",
+              "provider",
+              "enabled",
+              "public_ip_addresses",
+              "display_name",
+              "location",
+              "slug",
+              "current_default",
+              "mysql_supported",
+              "postgresql_supported",
+              "neki_supported",
+              "tenancy"
+            ],
+            "description": "The AWS region for the security group"
+          },
+          "created_at": {
+            "type": "string",
+            "description": "When the security group was registered"
+          },
+          "updated_at": {
+            "type": "string",
+            "description": "When the security group was last updated"
+          }
+        },
+        "required": [
+          "id",
+          "group_id",
+          "owner_id",
+          "description",
+          "region",
+          "created_at",
+          "updated_at"
         ]
       },
       "ServiceToken": {
