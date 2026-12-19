@@ -20824,6 +20824,7 @@
                   "max_egress_bytes",
                   "max_ingress_bytes",
                   "max_shard_queries",
+                  "missing_statistics_count",
                   "planetscale_dedicated_pgbouncer_cpu_usage",
                   "planetscale_dedicated_pgbouncer_current_connections",
                   "planetscale_dedicated_pgbouncer_memory_usage",
@@ -20914,6 +20915,9 @@
                   "total_duration_millis",
                   "traffic_control_throttled",
                   "traffic_control_warnings",
+                  "underestimated_1000x_count",
+                  "underestimated_100x_count",
+                  "underestimated_10x_count",
                   "violations",
                   "vtgate_cpu_avg_by_az",
                   "vtgate_cpu_by_az",
@@ -21226,7 +21230,9 @@
                 "type": "string",
                 "enum": [
                   "planetscale_backup_fetch_percent",
+                  "planetscale_backup_push_percent",
                   "planetscale_backup_restore_active",
+                  "planetscale_backup_wal_replay_percent",
                   "planetscale_dedicated_pgbouncer_cpu_usage",
                   "planetscale_dedicated_pgbouncer_current_client_connections",
                   "planetscale_dedicated_pgbouncer_current_connections",
@@ -21284,6 +21290,18 @@
             "in": "query",
             "schema": {
               "type": "string"
+            }
+          },
+          {
+            "description": "Filter by component",
+            "name": "component",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "hzinstance",
+                "hzbackupjob"
+              ]
             }
           }
         ],
@@ -21543,6 +21561,7 @@
                   "max_egress_bytes",
                   "max_ingress_bytes",
                   "max_shard_queries",
+                  "missing_statistics_count",
                   "plan_change_score",
                   "queries",
                   "query_errors",
@@ -21556,7 +21575,10 @@
                   "rows_written",
                   "total_duration_millis",
                   "traffic_control_throttled",
-                  "traffic_control_warnings"
+                  "traffic_control_warnings",
+                  "underestimated_1000x_count",
+                  "underestimated_100x_count",
+                  "underestimated_10x_count"
                 ]
               }
             }
@@ -22390,6 +22412,7 @@
                   "max_egress_bytes",
                   "max_ingress_bytes",
                   "max_shard_queries",
+                  "missing_statistics_count",
                   "queries",
                   "query_errors",
                   "rows_affected_per_query",
@@ -22401,7 +22424,10 @@
                   "rows_written",
                   "total_duration_millis",
                   "traffic_control_throttled",
-                  "traffic_control_warnings"
+                  "traffic_control_warnings",
+                  "underestimated_1000x_count",
+                  "underestimated_100x_count",
+                  "underestimated_10x_count"
                 ]
               }
             }
