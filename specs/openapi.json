@@ -7940,6 +7940,84 @@
             "description": "Internal Server Error"
           }
         }
+      },
+      "delete": {
+        "operationId": "cancel_branch_change_request",
+        "tags": [
+          "Branch changes"
+        ],
+        "summary": "Cancel a change request",
+        "description": "Canceling an unfinished authentication method change also requires the same access as `update_branch_auth`.\n",
+        "parameters": [
+          {
+            "name": "organization",
+            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "database",
+            "description": "Database name slug from `list_databases`. Example: `app-db`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "branch",
+            "description": "Branch name from `list_branches`. Example: `main`.",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "security": [
+          {
+            "oauth2": [
+              "database:write_database"
+            ]
+          },
+          {
+            "oauth2": [
+              "organization:write_databases"
+            ]
+          },
+          {
+            "service_token": [
+              "write_database"
+            ]
+          }
+        ],
+        "responses": {
+          "204": {
+            "headers": {},
+            "description": "Cancels a change request"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "403": {
+            "description": "Forbidden"
+          },
+          "404": {
+            "description": "Not Found"
+          },
+          "422": {
+            "description": "The branch requires the pending change"
+          },
+          "429": {
+            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
+          },
+          "500": {
+            "description": "Internal Server Error"
+          }
+        }
       }
     },
     "/organizations/{organization}/databases/{database}/branches/{branch}/changes/{id}": {
@@ -26244,84 +26322,6 @@
           "204": {
             "headers": {},
             "description": "No changes to apply"
-          },
-          "401": {
-            "description": "Unauthorized"
-          },
-          "403": {
-            "description": "Forbidden"
-          },
-          "404": {
-            "description": "Not Found"
-          },
-          "422": {
-            "description": "Unprocessable Entity"
-          },
-          "429": {
-            "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
-          },
-          "500": {
-            "description": "Internal Server Error"
-          }
-        }
-      },
-      "delete": {
-        "operationId": "cancel_branch_change_request",
-        "tags": [
-          "Branch changes"
-        ],
-        "summary": "Cancel a change request",
-        "description": "Canceling an unfinished authentication method change also requires the same access as `update_branch_auth`.\n",
-        "parameters": [
-          {
-            "name": "organization",
-            "description": "Organization name slug from `list_organizations`. Example: `acme`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "database",
-            "description": "Database name slug from `list_databases`. Example: `app-db`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "branch",
-            "description": "Branch name from `list_branches`. Example: `main`.",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "security": [
-          {
-            "oauth2": [
-              "database:write_database"
-            ]
-          },
-          {
-            "oauth2": [
-              "organization:write_databases"
-            ]
-          },
-          {
-            "service_token": [
-              "write_database"
-            ]
-          }
-        ],
-        "responses": {
-          "204": {
-            "headers": {},
-            "description": "Cancels a change request"
           },
           "401": {
             "description": "Unauthorized"
