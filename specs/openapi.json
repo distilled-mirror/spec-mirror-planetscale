@@ -39396,7 +39396,7 @@
           "Organization security groups"
         ],
         "summary": "Register a security group",
-        "description": "Register an AWS security group for an organization in a region\n",
+        "description": "Register an AWS security group for an organization in a region.\n\nRepeating the request with the same region, group ID, and owner ID returns the existing security group.\nIf the repeated request includes `description`, it replaces the stored one. Pass `null` to clear it.\n\n",
         "parameters": [
           {
             "name": "organization",
@@ -39457,9 +39457,20 @@
           "required": true
         },
         "responses": {
+          "200": {
+            "headers": {},
+            "description": "Returns the existing security group when it is already registered",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SecurityGroup"
+                }
+              }
+            }
+          },
           "201": {
             "headers": {},
-            "description": "Returns the registered security group",
+            "description": "Returns the newly registered security group",
             "content": {
               "application/json": {
                 "schema": {
@@ -39478,7 +39489,7 @@
             "description": "Not Found"
           },
           "422": {
-            "description": "Unprocessable Entity"
+            "description": "Invalid parameters, or the group is already registered for this region with a different owner"
           },
           "429": {
             "description": "Too Many Requests. Reduce the frequency of requests and try again soon."
@@ -44891,6 +44902,10 @@
             "type": "integer",
             "description": "The total number of schema recommendations"
           },
+          "open_deploy_requests_count": {
+            "type": "integer",
+            "description": "The number of open deploy requests. Always 0 for PostgreSQL and Neki databases."
+          },
           "development_branches_count": {
             "type": "integer",
             "description": "The total number of database development branches"
@@ -45210,6 +45225,7 @@
           "branches_url",
           "branches_count",
           "open_schema_recommendations_count",
+          "open_deploy_requests_count",
           "development_branches_count",
           "development_branches_limit",
           "production_branches_count",
@@ -61143,6 +61159,30 @@
             ],
             "description": "The service name to set up private connectivity for the dedicated read replica"
           },
+          "network_peering": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "ready": {
+                "type": "boolean",
+                "description": "Whether the dedicated replica is configured for direct reads, not a live DNS or health check"
+              },
+              "hostname": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "The dedicated read replica's direct PostgreSQL hostname on port 5433"
+              }
+            },
+            "required": [
+              "ready",
+              "hostname"
+            ],
+            "description": "Direct read access over network peering, or null when the branch is not ready or peering is not reported"
+          },
           "minimum_storage_bytes": {
             "type": [
               "integer",
@@ -61566,6 +61606,7 @@
           "access_host_url",
           "private_access_host_url",
           "private_connection_service_name",
+          "network_peering",
           "minimum_storage_bytes",
           "maximum_storage_bytes",
           "storage_autoscaling",
